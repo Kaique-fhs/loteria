@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-export const IDS_SAIDA = ['lJogos','lComb','lSena','lQuina','lQuadra','lPacote','lTroco',
+export const IDS_SAIDA = ['lJogos','lComb','lComb2','lSena','lQuina','lQuadra','lPacote','lTroco',
   'rJogos','rDesc','rComb','rSena','rQuina','rQuadra','rPacote','rTroco',
   'tJl','tJr','tJd','dComb','dSena','dQuina','dQuadra','dPacote','dTroco',
   'vMain','vText','tabela','tPreco'];

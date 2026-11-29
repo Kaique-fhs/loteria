@@ -24,58 +24,36 @@
   <h1 id="pergunta">Muitos jogos simples <span>ou</span> poucos jogos com mais números?</h1>
 
   <div class="tab" data-tab="simulador">
-  <div class="sim">
-  <div class="sim-esq">
-  <div class="input-box" id="inputBox">
-    <label for="valor">Quanto você quer jogar?</label>
-    <div class="money"><span>R$</span><input id="valor" type="text" inputmode="numeric" value="1.000"></div>
-    <div class="chips">
-      <button data-v="42">R$ 42</button><button data-v="100">R$ 100</button><button data-v="504">R$ 504</button>
-      <button data-v="1000">R$ 1.000</button><button data-v="5544">R$ 5.544</button><button data-v="30030">R$ 30.030</button><button data-v="250000">R$ 250.000</button>
+  <div class="grade capa">
+    <div class="capa-frase">
+      <p class="display capa-pergunta">Com R$ <label class="so-leitor" for="valor">Valor da aposta</label><input id="valor" type="text" inputmode="numeric" autocomplete="off" value="1.000"> você cobre <span id="lComb">—</span> combinações, <em>em jogos simples ou em jogos grandes.</em></p>
+      <div class="capa-chips" id="chipsValor" role="group" aria-label="Valores sugeridos">
+        <button type="button" class="chip" data-v="42">R$ 42</button><button type="button" class="chip" data-v="100">R$ 100</button><button type="button" class="chip" data-v="504">R$ 504</button><button type="button" class="chip" data-v="1000">R$ 1.000</button><button type="button" class="chip" data-v="5544">R$ 5.544</button><button type="button" class="chip" data-v="30030">R$ 30.030</button><button type="button" class="chip" data-v="250000">R$ 250.000</button>
+      </div>
+      <div class="capa-resposta" id="resposta" aria-live="polite">
+        <div class="display resp-num" id="vMain">—</div>
+        <p class="rotulo resp-rotulo" id="vRotulo">de diferença na chance da sena</p>
+        <p class="resp-comp">Simples: <b id="lJogos">0</b> jogos de 6 · Grandes: <b id="rJogos">0</b> <span id="rDesc">jogos</span></p>
+        <p class="resp-texto" id="vText"></p>
+      </div>
     </div>
-    <div class="cfg">Preço da aposta simples (6 números): R$ <input id="preco" type="number" min="1" step="0.5" value="6"> · confira a tabela oficial da Caixa</div>
-  </div>
-  <div class="grid">
-    <div class="side l">
-      <h2>Muitos jogos simples</h2>
-      <div class="desc">Todo o valor em jogos de 6 números</div>
-      <div class="big" id="lJogos">0</div><small style="color:var(--mut)">jogos de 6 números</small>
-      <div class="tickets" id="lTickets"></div>
+    <div class="capa-tabela">
+      <table class="tabela">
+        <thead><tr><th scope="col">Com o mesmo valor</th><th scope="col"><abbr title="Muitos jogos simples">Simples</abbr></th><th scope="col"><abbr title="Poucos jogos com mais números">Grandes</abbr></th><th scope="col">Diferença</th></tr></thead>
+        <tbody>
+          <tr><td>Jogos feitos</td><td id="tJl">—</td><td id="tJr">—</td><td id="tJd">—</td></tr>
+          <tr><td>Combinações cobertas</td><td id="lComb2">—</td><td id="rComb">—</td><td id="dComb">—</td></tr>
+          <tr class="chave"><td>Chance de acertar a sena</td><td id="lSena">—</td><td id="rSena">—</td><td id="dSena">—</td></tr>
+          <tr><td>Chance de quina ou mais</td><td id="lQuina">—</td><td id="rQuina">—</td><td id="dQuina">—</td></tr>
+          <tr><td>Chance de algum prêmio (quadra ou mais)</td><td id="lQuadra">—</td><td id="rQuadra">—</td><td id="dQuadra">—</td></tr>
+          <tr><td>Se acertar a sena, leva junto</td><td id="lPacote">—</td><td id="rPacote">—</td><td id="dPacote">—</td></tr>
+          <tr><td>Troco (não dá para apostar)</td><td id="lTroco">—</td><td id="rTroco">—</td><td id="dTroco">—</td></tr>
+        </tbody>
+      </table>
+      <p class="nota"><label for="preco">Aposta simples: R$</label> <input id="preco" type="number" min="1" step="0.5" value="6"> · confira a tabela oficial da Caixa</p>
     </div>
-
-    <div class="side r">
-      <h2>Poucos jogos com mais números</h2>
-      <div class="desc">O mesmo valor concentrado nos maiores jogos possíveis</div>
-      <div class="big" id="rJogos">0</div><small style="color:var(--mut)" id="rDesc">jogos</small>
-      <div class="volantes" id="rVol"></div>
-    </div>
   </div>
-  </div>
-  <div class="sim-dir">
-  <section class="compare">
-    <h3>Comparação lado a lado</h3>
-    <div class="tbl"><table class="ctab">
-      <thead><tr><th>Com o mesmo valor</th><th class="hl-l">Muitos jogos simples</th><th class="hl-r">Poucos jogos com mais números</th><th>Diferença</th></tr></thead>
-      <tbody>
-        <tr><td>Jogos feitos</td><td id="tJl">—</td><td id="tJr">—</td><td id="tJd">—</td></tr>
-        <tr><td>Combinações cobertas</td><td id="lComb">—</td><td id="rComb">—</td><td id="dComb">—</td></tr>
-        <tr class="key"><td>Chance de acertar a sena</td><td id="lSena">—</td><td id="rSena">—</td><td id="dSena">—</td></tr>
-        <tr><td>Chance de quina ou mais</td><td id="lQuina">—</td><td id="rQuina">—</td><td id="dQuina">—</td></tr>
-        <tr><td>Chance de algum prêmio (quadra ou mais)</td><td id="lQuadra">—</td><td id="rQuadra">—</td><td id="dQuadra">—</td></tr>
-        <tr><td>Se acertar a sena, leva junto</td><td id="lPacote">—</td><td id="rPacote">—</td><td id="dPacote">—</td></tr>
-        <tr><td>Troco (não dá para apostar)</td><td id="lTroco">—</td><td id="rTroco">—</td><td id="dTroco">—</td></tr>
-      </tbody>
-    </table></div>
-  </section>
-
-  <div class="verdict">
-    <h3>Chance da sena: quanto a direita ganha a mais?</h3>
-    <div class="eq" id="vMain">—</div>
-    <p id="vText"></p>
-  </div>
-  </div>
-  </div>
-  <a class="next" href="#jogo-de-7">Entenda por que a sena empata →</a>
+  <a class="btn-fantasma capa-link" href="#jogo-de-7">Entenda por que a sena empata →</a>
   </div>
 
   <div class="tab" data-tab="jogo-de-7">
@@ -230,7 +208,7 @@
 </div>
 
 <footer class="rodape">
-  <p class="foot">Probabilidades calculadas sobre 50.063.860 combinações possíveis (C(60,6)). Na esquerda, consideramos jogos todos diferentes. Com mais de um jogo, as chances de "quina ou mais" e "algum prêmio" são aproximadas (jogos tratados como independentes). Valores de prêmio são estimativa; confira as regras e preços oficiais na Loterias Caixa. Jogue com responsabilidade. As visitas são contadas de forma anônima, sem cookies (GoatCounter).</p>
+  <p class="foot">Probabilidades calculadas sobre 50.063.860 combinações possíveis (C(60,6)). Nos jogos simples, consideramos jogos todos diferentes. Com mais de um jogo, as chances de "quina ou mais" e "algum prêmio" são aproximadas (jogos tratados como independentes). Valores de prêmio são estimativa; confira as regras e preços oficiais na Loterias Caixa. Jogue com responsabilidade. As visitas são contadas de forma anônima, sem cookies (GoatCounter).</p>
   <img src="img/sian-icone-canto.png" alt="" width="574" height="280">
 </footer>
 
@@ -249,7 +227,7 @@ function dif(l, r, menorMelhor){
   if(Math.abs(l-r) <= 1e-12*Math.max(l,r,1)) return '<span class="tie">Igual</span>';
   const esq = menorMelhor ? l<r : l>r;
   const razao = Math.max(l,r)/Math.min(l,r);
-  const lado = esq ? '<span class="gl">Esquerda</span>' : '<span class="gr">Direita</span>';
+  const lado = esq ? '<span class="gl">Simples</span>' : '<span class="gr">Grandes</span>';
   return isFinite(razao) ? `${lado} ${x(razao)} maior` : lado;
 }
 
@@ -263,13 +241,19 @@ const atLeastOne = list => 1 - list.reduce((acc,p)=>acc*(1-p),1);
 const $ = id => document.getElementById(id);
 const inp = $('valor'), preco = $('preco');
 
+// largura do campo acompanha o texto: field-sizing no CSS, ch como alternativa
+function ajustaLargura(){
+  if(window.CSS && CSS.supports && CSS.supports('field-sizing','content')) return;
+  inp.style.width = Math.max(3, inp.value.length + 0.5) + 'ch';
+}
 function parseValor(){ const v = parseInt(inp.value.replace(/\D/g,''),10); return isNaN(v)?0:Math.min(v, 50000000); }
 
 function render(){
+  ajustaLargura();
   const V = parseValor(), P = Math.max(0.5, parseFloat(preco.value)||6);
   $('tPreco').textContent = P.toLocaleString('pt-BR',{minimumFractionDigits:2});
 
-  // ESQUERDA
+  // SIMPLES
   const k = Math.floor(V/P);
   const p6 = probs(6);
   const lSena = Math.min(1,k/TOTAL);
@@ -277,17 +261,14 @@ function render(){
   const lQuadra = 1-Math.pow(1-p6.quadra,k);
   $('lJogos').textContent = fmt(k);
   $('lComb').textContent = fmt(k);
+  $('lComb2').textContent = fmt(k);
   $("lSena").innerHTML = senaTxt(k);
   $('lQuina').innerHTML = umEm(lQuina);
   $('lQuadra').innerHTML = umEm(lQuadra);
   $('lPacote').innerHTML = k? '1 prêmio<small>1 sena</small>' : '—';
   $('lTroco').textContent = brl(V - k*P);
-  const tk = $('lTickets'); tk.innerHTML='';
-  const show = Math.min(k,60);
-  for(let i=0;i<show;i++){ const d=document.createElement('div'); d.className='tk'; d.style.animationDelay=(i*4)+'ms'; tk.appendChild(d); }
-  if(k>show){ const m=document.createElement('span'); m.className='more'; m.textContent='+ '+fmt(k-show)+' jogos'; tk.appendChild(m); }
 
-  // DIREITA: guloso, maior jogo possível primeiro
+  // GRANDES: guloso, maior jogo possível primeiro
   let rem = V; const bets=[];
   for(let n=20;n>=6;n--){ const pr=C(n,6)*P; while(pr<=rem+1e-9){ bets.push(n); rem-=pr; if(bets.length>100000) break; } }
   const rComb = bets.reduce((a,n)=>a+C(n,6),0);
@@ -310,7 +291,7 @@ function render(){
   // coluna Diferença e linha de jogos
   $('tJl').innerHTML = fmt(k) + '<small>de 6 números</small>';
   $('tJr').innerHTML = fmt(bets.length) + (nMax ? `<small>o maior com ${nMax} números</small>` : '');
-  $('tJd').innerHTML = k ? (k===bets.length ? '<span class="tie">Igual</span>' : `<span class="tie">${fmt(k-bets.length)} jogos a menos na direita</span>`) : '—';
+  $('tJd').innerHTML = k ? (k===bets.length ? '<span class="tie">Igual</span>' : `<span class="tie">${fmt(k-bets.length)} jogos a menos nos grandes</span>`) : '—';
   $('dComb').innerHTML = dif(k, rComb);
   $('dSena').innerHTML = k ? '<span class="tie">Igual · 0% a mais</span>' : '—';
   $('dQuina').innerHTML = dif(lQuina, rQuina);
@@ -318,21 +299,14 @@ function render(){
   $('dPacote').innerHTML = k ? dif(1, 1+quinas+quadras).replace('maior','mais prêmios') : '—';
   $('dTroco').innerHTML = '<span class="tie">Igual</span>';
 
-  const vol = $('rVol'); vol.innerHTML='';
-  bets.slice(0,4).forEach((n,i)=>{
-    const nums = new Set(); while(nums.size<n) nums.add(1+Math.floor(Math.random()*60));
-    let g=''; for(let x=1;x<=60;x++) g+=`<i class="${nums.has(x)?'on':''}"></i>`;
-    const el=document.createElement('div'); el.className='vol'; el.style.animationDelay=(i*60)+'ms';
-    el.innerHTML=`<div class="t">${n} números</div><div class="g">${g}</div>`; vol.appendChild(el);
-  });
-  if(bets.length>4){ const m=document.createElement('span'); m.className='more'; m.textContent='+ '+fmt(bets.length-4)+' jogos'; vol.appendChild(m); }
-
   // VEREDITO
+  $('resposta').classList.toggle('vazia', !k);
+  $('vRotulo').hidden = !k;
   if(!k){ $('vMain').textContent='Digite um valor a partir de '+brl(P); $('vText').textContent=''; }
   else {
     const diff = (rSena/lSena-1)*100;
-    $('vMain').innerHTML = Math.abs(diff)<1e-6 ? '0% — <span class="win">a chance da sena é a mesma</span>' : (diff>0?'+':'')+diff.toFixed(1)+'%';
-    $('vText').innerHTML = `Com ${brl(V)} você cobre <b>${fmt(k)}</b> combinações dos dois jeitos. O que muda é o resto: a esquerda tem mais chance de ganhar <i>algum</i> prêmio, e a direita, se acertar a sena, leva também ${fmt(quinas)} quinas e ${fmt(quadras)} quadras no mesmo bilhete.`;
+    $('vMain').innerHTML = Math.abs(diff)<1e-6 ? '0%' : (diff>0?'+':'')+diff.toFixed(1)+'%';
+    $('vText').innerHTML = `Com ${brl(V)} você cobre <b>${fmt(k)}</b> combinações dos dois jeitos. O que muda é o resto: a opção simples tem mais chance de ganhar <i>algum</i> prêmio, e a grande, se acertar a sena, leva também ${fmt(quinas)} quinas e ${fmt(quadras)} quadras no mesmo bilhete.`;
   }
 
   // TABELA
@@ -350,14 +324,13 @@ function render(){
   ).join('');
 })();
 
-// abas: mostra a aba do endereço (#nome); o campo de valor só aparece no simulador
+// abas: mostra a aba do endereço (#nome); o título só aparece na capa do simulador
 const TABS = ['simulador','jogo-de-7','por-que','escolher','resultados','precos'];
 function showTab(){
   const h = location.hash.slice(1);
   const atual = TABS.includes(h) ? h : 'simulador';  // #comparacao antigo cai no simulador
   document.querySelectorAll('.tab').forEach(t=>{ t.hidden = t.dataset.tab !== atual; });
   document.querySelectorAll('.tabs a').forEach(a=>{ if(a.dataset.go===atual) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-  $('inputBox').hidden = atual!=='simulador';
   $('pergunta').classList.toggle('so-leitor', atual!=='simulador');
   const ativo = document.querySelector('.tabs a[aria-current]'); if(ativo) ativo.scrollIntoView({block:'nearest',inline:'center'});
 }
@@ -366,7 +339,7 @@ showTab();
 
 inp.addEventListener('input',()=>{ const v=parseValor(); inp.value = v? fmt(v):''; render(); });
 preco.addEventListener('input',render);
-document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{ inp.value=fmt(+b.dataset.v); render(); });
+document.querySelectorAll('#chipsValor button').forEach(b=>b.onclick=()=>{ inp.value=fmt(+b.dataset.v); render(); });
 render();
 </script>
 <script src="dados/viradas.js"></script>
