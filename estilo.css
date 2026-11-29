@@ -130,7 +130,7 @@ a{color:inherit}
 }
 .capa .display{font-size:clamp(40px,min(6.4vw,9vh),96px);margin:0}
 .capa-pergunta{overflow-wrap:break-word}
-.capa-pergunta em{display:block;font-style:italic;font-weight:500;color:var(--cinza-claro)}
+.capa-pergunta em{display:block;margin-top:var(--e2);font-size:var(--fs-titulo);line-height:1.1;letter-spacing:-.02em;font-style:italic;font-weight:500;color:var(--cinza-claro)}
 .capa-pergunta input{font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;font-variant-numeric:tabular-nums;
   background:transparent;border:0;border-bottom:2px solid var(--laranja);border-radius:0;padding:0;margin:0;
   field-sizing:content;min-width:3ch;max-width:100%;width:auto}
@@ -146,6 +146,8 @@ a{color:inherit}
 .resp-texto:empty{display:none}
 .resp-texto b,.resp-texto i{color:var(--branco)}
 .capa-tabela .tabela th,.capa-tabela .tabela td{padding:var(--e2);line-height:1.3}
+.capa-tabela .tabela th{letter-spacing:.08em}
+.capa-tabela .tabela th:first-child,.capa-tabela .tabela td:first-child{width:34%}
 .capa-tabela .tabela th abbr{text-decoration:none;cursor:help}
 .capa-tabela .tabela td small{margin-top:2px}
 .nota{margin:var(--e4) 0 0;font-size:13px;color:var(--cinza-claro)}
