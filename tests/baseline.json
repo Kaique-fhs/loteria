@@ -1,0 +1,801 @@
+{
+  "42|6": {
+    "lJogos": {
+      "text": "7",
+      "html": ""
+    },
+    "lComb": {
+      "text": "7",
+      "html": ""
+    },
+    "lSena": {
+      "text": "",
+      "html": "7 em 50.063.860<small>0,000014%</small>"
+    },
+    "lQuina": {
+      "text": "",
+      "html": "0,00454%<small>1 em 22.007</small>"
+    },
+    "lQuadra": {
+      "text": "",
+      "html": "0,304%<small>1 em 329</small>"
+    },
+    "lPacote": {
+      "text": "",
+      "html": "1 prêmio<small>1 sena</small>"
+    },
+    "lTroco": {
+      "text": "R$ 0,00",
+      "html": ""
+    },
+    "rJogos": {
+      "text": "1",
+      "html": ""
+    },
+    "rDesc": {
+      "text": "jogo: 1× de 7 números",
+      "html": ""
+    },
+    "rComb": {
+      "text": "7",
+      "html": ""
+    },
+    "rSena": {
+      "text": "",
+      "html": "7 em 50.063.860<small>0,000014%</small>"
+    },
+    "rQuina": {
+      "text": "",
+      "html": "0,00224%<small>1 em 44.700</small>"
+    },
+    "rQuadra": {
+      "text": "",
+      "html": "0,0986%<small>1 em 1.014</small>"
+    },
+    "rPacote": {
+      "text": "",
+      "html": "7 prêmios<small>1 sena + 6 quinas + 0 quadras</small>"
+    },
+    "rTroco": {
+      "text": "R$ 0,00",
+      "html": ""
+    },
+    "tJl": {
+      "text": "",
+      "html": "7<small>de 6 números</small>"
+    },
+    "tJr": {
+      "text": "",
+      "html": "1<small>o maior com 7 números</small>"
+    },
+    "tJd": {
+      "text": "",
+      "html": "<span class=\"tie\">6 jogos a menos na direita</span>"
+    },
+    "dComb": {
+      "text": "",
+      "html": "<span class=\"tie\">Igual</span>"
+    },
+    "dSena": {
+      "text": "",
+      "html": "<span class=\"tie\">Igual · 0% a mais</span>"
+    },
+    "dQuina": {
+      "text": "",
+      "html": "<span class=\"gl\">Esquerda</span> 2× maior"
+    },
+    "dQuadra": {
+      "text": "",
+      "html": "<span class=\"gl\">Esquerda</span> 3,1× maior"
+    },
+    "dPacote": {
+      "text": "",
+      "html": "<span class=\"gr\">Direita</span> 7× mais prêmios"
+    },
+    "dTroco": {
+      "text": "",
+      "html": "<span class=\"tie\">Igual</span>"
+    },
+    "vMain": {
+      "text": "Digite um valor a partir de R$ 6,00",
+      "html": "0% — <span class=\"win\">a chance da sena é a mesma</span>"
+    },
+    "vText": {
+      "text": "",
+      "html": "Com R$ 42,00 você cobre <b>7</b> combinações dos dois jeitos. O que muda é o resto: a esquerda tem mais chance de ganhar <i>algum</i> prêmio, e a direita, se acertar a sena, leva também 6 quinas e 0 quadras no mesmo bilhete."
+    },
+    "tabela": {
+      "text": "",
+      "html": "<tr class=\"\"><td>6</td><td>1</td><td>R$ 6,00</td><td>0,000002%</td></tr><tr class=\"hl\"><td>7</td><td>7</td><td>R$ 42,00</td><td>0,000014%</td></tr><tr class=\"\"><td>8</td><td>28</td><td>R$ 168,00</td><td>0,0000559%</td></tr><tr class=\"\"><td>9</td><td>84</td><td>R$ 504,00</td><td>0,000168%</td></tr><tr class=\"\"><td>10</td><td>210</td><td>R$ 1.260,00</td><td>0,000419%</td></tr><tr class=\"\"><td>11</td><td>462</td><td>R$ 2.772,00</td><td>0,000923%</td></tr><tr class=\"\"><td>12</td><td>924</td><td>R$ 5.544,00</td><td>0,00185%</td></tr><tr class=\"\"><td>13</td><td>1.716</td><td>R$ 10.296,00</td><td>0,00343%</td></tr><tr class=\"\"><td>14</td><td>3.003</td><td>R$ 18.018,00</td><td>0,006%</td></tr><tr class=\"\"><td>15</td><td>5.005</td><td>R$ 30.030,00</td><td>0,01%</td></tr><tr class=\"\"><td>16</td><td>8.008</td><td>R$ 48.048,00</td><td>0,016%</td></tr><tr class=\"\"><td>17</td><td>12.376</td><td>R$ 74.256,00</td><td>0,0247%</td></tr><tr class=\"\"><td>18</td><td>18.564</td><td>R$ 111.384,00</td><td>0,0371%</td></tr><tr class=\"\"><td>19</td><td>27.132</td><td>R$ 162.792,00</td><td>0,0542%</td></tr><tr class=\"\"><td>20</td><td>38.760</td><td>R$ 232.560,00</td><td>0,0774%</td></tr>"
+    },
+    "tPreco": {
+      "text": "6,00",
+      "html": ""
+    }
+  },
+  "1.000|6": {
+    "lJogos": {
+      "text": "166",
+      "html": ""
+    },
+    "lComb": {
+      "text": "166",
+      "html": ""
+    },
+    "lSena": {
+      "text": "",
+      "html": "166 em 50.063.860<small>0,000332%</small>"
+    },
+    "lQuina": {
+      "text": "",
+      "html": "0,108%<small>1 em 928</small>"
+    },
+    "lQuadra": {
+      "text": "",
+      "html": "6,97%<small>1 em 14</small>"
+    },
+    "lPacote": {
+      "text": "",
+      "html": "1 prêmio<small>1 sena</small>"
+    },
+    "lTroco": {
+      "text": "R$ 4,00",
+      "html": ""
+    },
+    "rJogos": {
+      "text": "11",
+      "html": ""
+    },
+    "rDesc": {
+      "text": "jogos: 1× de 9 números + 2× de 8 números + 3× de 7 números + 5× de 6 números",
+      "html": ""
+    },
+    "rComb": {
+      "text": "166",
+      "html": ""
+    },
+    "rSena": {
+      "text": "",
+      "html": "166 em 50.063.860<small>0,000332%</small>"
+    },
+    "rQuina": {
+      "text": "",
+      "html": "0,0347%<small>1 em 2.882</small>"
+    },
+    "rQuadra": {
+      "text": "",
+      "html": "1,22%<small>1 em 82</small>"
+    },
+    "rPacote": {
+      "text": "",
+      "html": "64 prêmios<small>1 sena + 18 quinas + 45 quadras</small>"
+    },
+    "rTroco": {
+      "text": "R$ 4,00",
+      "html": ""
+    },
+    "tJl": {
+      "text": "",
+      "html": "166<small>de 6 números</small>"
+    },
+    "tJr": {
+      "text": "",
+      "html": "11<small>o maior com 9 números</small>"
+    },
+    "tJd": {
+      "text": "",
+      "html": "<span class=\"tie\">155 jogos a menos na direita</span>"
+    },
+    "dComb": {
+      "text": "",
+      "html": "<span class=\"tie\">Igual</span>"
+    },
+    "dSena": {
+      "text": "",
+      "html": "<span class=\"tie\">Igual · 0% a mais</span>"
+    },
+    "dQuina": {
+      "text": "",
+      "html": "<span class=\"gl\">Esquerda</span> 3,1× maior"
+    },
+    "dQuadra": {
+      "text": "",
+      "html": "<span class=\"gl\">Esquerda</span> 5,7× maior"
+    },
+    "dPacote": {
+      "text": "",
+      "html": "<span class=\"gr\">Direita</span> 64× mais prêmios"
+    },
+    "dTroco": {
+      "text": "",
+      "html": "<span class=\"tie\">Igual</span>"
+    },
+    "vMain": {
+      "text": "Digite um valor a partir de R$ 6,00",
+      "html": "0% — <span class=\"win\">a chance da sena é a mesma</span>"
+    },
+    "vText": {
+      "text": "",
+      "html": "Com R$ 1.000,00 você cobre <b>166</b> combinações dos dois jeitos. O que muda é o resto: a esquerda tem mais chance de ganhar <i>algum</i> prêmio, e a direita, se acertar a sena, leva também 18 quinas e 45 quadras no mesmo bilhete."
+    },
+    "tabela": {
+      "text": "",
+      "html": "<tr class=\"\"><td>6</td><td>1</td><td>R$ 6,00</td><td>0,000002%</td></tr><tr class=\"\"><td>7</td><td>7</td><td>R$ 42,00</td><td>0,000014%</td></tr><tr class=\"\"><td>8</td><td>28</td><td>R$ 168,00</td><td>0,0000559%</td></tr><tr class=\"hl\"><td>9</td><td>84</td><td>R$ 504,00</td><td>0,000168%</td></tr><tr class=\"\"><td>10</td><td>210</td><td>R$ 1.260,00</td><td>0,000419%</td></tr><tr class=\"\"><td>11</td><td>462</td><td>R$ 2.772,00</td><td>0,000923%</td></tr><tr class=\"\"><td>12</td><td>924</td><td>R$ 5.544,00</td><td>0,00185%</td></tr><tr class=\"\"><td>13</td><td>1.716</td><td>R$ 10.296,00</td><td>0,00343%</td></tr><tr class=\"\"><td>14</td><td>3.003</td><td>R$ 18.018,00</td><td>0,006%</td></tr><tr class=\"\"><td>15</td><td>5.005</td><td>R$ 30.030,00</td><td>0,01%</td></tr><tr class=\"\"><td>16</td><td>8.008</td><td>R$ 48.048,00</td><td>0,016%</td></tr><tr class=\"\"><td>17</td><td>12.376</td><td>R$ 74.256,00</td><td>0,0247%</td></tr><tr class=\"\"><td>18</td><td>18.564</td><td>R$ 111.384,00</td><td>0,0371%</td></tr><tr class=\"\"><td>19</td><td>27.132</td><td>R$ 162.792,00</td><td>0,0542%</td></tr><tr class=\"\"><td>20</td><td>38.760</td><td>R$ 232.560,00</td><td>0,0774%</td></tr>"
+    },
+    "tPreco": {
+      "text": "6,00",
+      "html": ""
+    }
+  },
+  "250.000|6": {
+    "lJogos": {
+      "text": "41.666",
+      "html": ""
+    },
+    "lComb": {
+      "text": "41.666",
+      "html": ""
+    },
+    "lSena": {
+      "text": "",
+      "html": "41.666 em 50.063.860<small>0,0832%</small>"
+    },
+    "lQuina": {
+      "text": "",
+      "html": "23,7%<small>1 em 4</small>"
+    },
+    "lQuadra": {
+      "text": "",
+      "html": "100%<small>1 em 1</small>"
+    },
+    "lPacote": {
+      "text": "",
+      "html": "1 prêmio<small>1 sena</small>"
+    },
+    "lTroco": {
+      "text": "R$ 4,00",
+      "html": ""
+    },
+    "rJogos": {
+      "text": "6",
+      "html": ""
+    },
+    "rDesc": {
+      "text": "jogos: 1× de 20 números + 1× de 13 números + 1× de 12 números + 1× de 10 números + 2× de 8 números",
+      "html": ""
+    },
+    "rComb": {
+      "text": "41.666",
+      "html": ""
+    },
+    "rSena": {
+      "text": "",
+      "html": "41.666 em 50.063.860<small>0,0832%</small>"
+    },
+    "rQuina": {
+      "text": "",
+      "html": "1,55%<small>1 em 64</small>"
+    },
+    "rQuadra": {
+      "text": "",
+      "html": "12,3%<small>1 em 8</small>"
+    },
+    "rPacote": {
+      "text": "",
+      "html": "1.450 prêmios<small>1 sena + 84 quinas + 1.365 quadras</small>"
+    },
+    "rTroco": {
+      "text": "R$ 4,00",
+      "html": ""
+    },
+    "tJl": {
+      "text": "",
+      "html": "41.666<small>de 6 números</small>"
+    },
+    "tJr": {
+      "text": "",
+      "html": "6<small>o maior com 20 números</small>"
+    },
+    "tJd": {
+      "text": "",
+      "html": "<span class=\"tie\">41.660 jogos a menos na direita</span>"
+    },
+    "dComb": {
+      "text": "",
+      "html": "<span class=\"tie\">Igual</span>"
+    },
+    "dSena": {
+      "text": "",
+      "html": "<span class=\"tie\">Igual · 0% a mais</span>"
+    },
+    "dQuina": {
+      "text": "",
+      "html": "<span class=\"gl\">Esquerda</span> 15,3× maior"
+    },
+    "dQuadra": {
+      "text": "",
+      "html": "<span class=\"gl\">Esquerda</span> 8,2× maior"
+    },
+    "dPacote": {
+      "text": "",
+      "html": "<span class=\"gr\">Direita</span> 1.450× mais prêmios"
+    },
+    "dTroco": {
+      "text": "",
+      "html": "<span class=\"tie\">Igual</span>"
+    },
+    "vMain": {
+      "text": "Digite um valor a partir de R$ 6,00",
+      "html": "0% — <span class=\"win\">a chance da sena é a mesma</span>"
+    },
+    "vText": {
+      "text": "",
+      "html": "Com R$ 250.000,00 você cobre <b>41.666</b> combinações dos dois jeitos. O que muda é o resto: a esquerda tem mais chance de ganhar <i>algum</i> prêmio, e a direita, se acertar a sena, leva também 84 quinas e 1.365 quadras no mesmo bilhete."
+    },
+    "tabela": {
+      "text": "",
+      "html": "<tr class=\"\"><td>6</td><td>1</td><td>R$ 6,00</td><td>0,000002%</td></tr><tr class=\"\"><td>7</td><td>7</td><td>R$ 42,00</td><td>0,000014%</td></tr><tr class=\"\"><td>8</td><td>28</td><td>R$ 168,00</td><td>0,0000559%</td></tr><tr class=\"\"><td>9</td><td>84</td><td>R$ 504,00</td><td>0,000168%</td></tr><tr class=\"\"><td>10</td><td>210</td><td>R$ 1.260,00</td><td>0,000419%</td></tr><tr class=\"\"><td>11</td><td>462</td><td>R$ 2.772,00</td><td>0,000923%</td></tr><tr class=\"\"><td>12</td><td>924</td><td>R$ 5.544,00</td><td>0,00185%</td></tr><tr class=\"\"><td>13</td><td>1.716</td><td>R$ 10.296,00</td><td>0,00343%</td></tr><tr class=\"\"><td>14</td><td>3.003</td><td>R$ 18.018,00</td><td>0,006%</td></tr><tr class=\"\"><td>15</td><td>5.005</td><td>R$ 30.030,00</td><td>0,01%</td></tr><tr class=\"\"><td>16</td><td>8.008</td><td>R$ 48.048,00</td><td>0,016%</td></tr><tr class=\"\"><td>17</td><td>12.376</td><td>R$ 74.256,00</td><td>0,0247%</td></tr><tr class=\"\"><td>18</td><td>18.564</td><td>R$ 111.384,00</td><td>0,0371%</td></tr><tr class=\"\"><td>19</td><td>27.132</td><td>R$ 162.792,00</td><td>0,0542%</td></tr><tr class=\"hl\"><td>20</td><td>38.760</td><td>R$ 232.560,00</td><td>0,0774%</td></tr>"
+    },
+    "tPreco": {
+      "text": "6,00",
+      "html": ""
+    }
+  },
+  "0|6": {
+    "lJogos": {
+      "text": "0",
+      "html": ""
+    },
+    "lComb": {
+      "text": "0",
+      "html": ""
+    },
+    "lSena": {
+      "text": "",
+      "html": "—"
+    },
+    "lQuina": {
+      "text": "",
+      "html": "—"
+    },
+    "lQuadra": {
+      "text": "",
+      "html": "—"
+    },
+    "lPacote": {
+      "text": "",
+      "html": "—"
+    },
+    "lTroco": {
+      "text": "R$ 0,00",
+      "html": ""
+    },
+    "rJogos": {
+      "text": "0",
+      "html": ""
+    },
+    "rDesc": {
+      "text": "jogos",
+      "html": ""
+    },
+    "rComb": {
+      "text": "0",
+      "html": ""
+    },
+    "rSena": {
+      "text": "",
+      "html": "—"
+    },
+    "rQuina": {
+      "text": "",
+      "html": "—"
+    },
+    "rQuadra": {
+      "text": "",
+      "html": "—"
+    },
+    "rPacote": {
+      "text": "",
+      "html": "—"
+    },
+    "rTroco": {
+      "text": "R$ 0,00",
+      "html": ""
+    },
+    "tJl": {
+      "text": "",
+      "html": "0<small>de 6 números</small>"
+    },
+    "tJr": {
+      "text": "",
+      "html": "0"
+    },
+    "tJd": {
+      "text": "",
+      "html": "—"
+    },
+    "dComb": {
+      "text": "",
+      "html": "—"
+    },
+    "dSena": {
+      "text": "",
+      "html": "—"
+    },
+    "dQuina": {
+      "text": "",
+      "html": "—"
+    },
+    "dQuadra": {
+      "text": "",
+      "html": "—"
+    },
+    "dPacote": {
+      "text": "",
+      "html": "—"
+    },
+    "dTroco": {
+      "text": "",
+      "html": "<span class=\"tie\">Igual</span>"
+    },
+    "vMain": {
+      "text": "Digite um valor a partir de R$ 6,00",
+      "html": ""
+    },
+    "vText": {
+      "text": "",
+      "html": ""
+    },
+    "tabela": {
+      "text": "",
+      "html": "<tr class=\"\"><td>6</td><td>1</td><td>R$ 6,00</td><td>0,000002%</td></tr><tr class=\"\"><td>7</td><td>7</td><td>R$ 42,00</td><td>0,000014%</td></tr><tr class=\"\"><td>8</td><td>28</td><td>R$ 168,00</td><td>0,0000559%</td></tr><tr class=\"\"><td>9</td><td>84</td><td>R$ 504,00</td><td>0,000168%</td></tr><tr class=\"\"><td>10</td><td>210</td><td>R$ 1.260,00</td><td>0,000419%</td></tr><tr class=\"\"><td>11</td><td>462</td><td>R$ 2.772,00</td><td>0,000923%</td></tr><tr class=\"\"><td>12</td><td>924</td><td>R$ 5.544,00</td><td>0,00185%</td></tr><tr class=\"\"><td>13</td><td>1.716</td><td>R$ 10.296,00</td><td>0,00343%</td></tr><tr class=\"\"><td>14</td><td>3.003</td><td>R$ 18.018,00</td><td>0,006%</td></tr><tr class=\"\"><td>15</td><td>5.005</td><td>R$ 30.030,00</td><td>0,01%</td></tr><tr class=\"\"><td>16</td><td>8.008</td><td>R$ 48.048,00</td><td>0,016%</td></tr><tr class=\"\"><td>17</td><td>12.376</td><td>R$ 74.256,00</td><td>0,0247%</td></tr><tr class=\"\"><td>18</td><td>18.564</td><td>R$ 111.384,00</td><td>0,0371%</td></tr><tr class=\"\"><td>19</td><td>27.132</td><td>R$ 162.792,00</td><td>0,0542%</td></tr><tr class=\"\"><td>20</td><td>38.760</td><td>R$ 232.560,00</td><td>0,0774%</td></tr>"
+    },
+    "tPreco": {
+      "text": "6,00",
+      "html": ""
+    }
+  },
+  "3|6": {
+    "lJogos": {
+      "text": "0",
+      "html": ""
+    },
+    "lComb": {
+      "text": "0",
+      "html": ""
+    },
+    "lSena": {
+      "text": "",
+      "html": "—"
+    },
+    "lQuina": {
+      "text": "",
+      "html": "—"
+    },
+    "lQuadra": {
+      "text": "",
+      "html": "—"
+    },
+    "lPacote": {
+      "text": "",
+      "html": "—"
+    },
+    "lTroco": {
+      "text": "R$ 3,00",
+      "html": ""
+    },
+    "rJogos": {
+      "text": "0",
+      "html": ""
+    },
+    "rDesc": {
+      "text": "jogos",
+      "html": ""
+    },
+    "rComb": {
+      "text": "0",
+      "html": ""
+    },
+    "rSena": {
+      "text": "",
+      "html": "—"
+    },
+    "rQuina": {
+      "text": "",
+      "html": "—"
+    },
+    "rQuadra": {
+      "text": "",
+      "html": "—"
+    },
+    "rPacote": {
+      "text": "",
+      "html": "—"
+    },
+    "rTroco": {
+      "text": "R$ 3,00",
+      "html": ""
+    },
+    "tJl": {
+      "text": "",
+      "html": "0<small>de 6 números</small>"
+    },
+    "tJr": {
+      "text": "",
+      "html": "0"
+    },
+    "tJd": {
+      "text": "",
+      "html": "—"
+    },
+    "dComb": {
+      "text": "",
+      "html": "—"
+    },
+    "dSena": {
+      "text": "",
+      "html": "—"
+    },
+    "dQuina": {
+      "text": "",
+      "html": "—"
+    },
+    "dQuadra": {
+      "text": "",
+      "html": "—"
+    },
+    "dPacote": {
+      "text": "",
+      "html": "—"
+    },
+    "dTroco": {
+      "text": "",
+      "html": "<span class=\"tie\">Igual</span>"
+    },
+    "vMain": {
+      "text": "Digite um valor a partir de R$ 6,00",
+      "html": ""
+    },
+    "vText": {
+      "text": "",
+      "html": ""
+    },
+    "tabela": {
+      "text": "",
+      "html": "<tr class=\"\"><td>6</td><td>1</td><td>R$ 6,00</td><td>0,000002%</td></tr><tr class=\"\"><td>7</td><td>7</td><td>R$ 42,00</td><td>0,000014%</td></tr><tr class=\"\"><td>8</td><td>28</td><td>R$ 168,00</td><td>0,0000559%</td></tr><tr class=\"\"><td>9</td><td>84</td><td>R$ 504,00</td><td>0,000168%</td></tr><tr class=\"\"><td>10</td><td>210</td><td>R$ 1.260,00</td><td>0,000419%</td></tr><tr class=\"\"><td>11</td><td>462</td><td>R$ 2.772,00</td><td>0,000923%</td></tr><tr class=\"\"><td>12</td><td>924</td><td>R$ 5.544,00</td><td>0,00185%</td></tr><tr class=\"\"><td>13</td><td>1.716</td><td>R$ 10.296,00</td><td>0,00343%</td></tr><tr class=\"\"><td>14</td><td>3.003</td><td>R$ 18.018,00</td><td>0,006%</td></tr><tr class=\"\"><td>15</td><td>5.005</td><td>R$ 30.030,00</td><td>0,01%</td></tr><tr class=\"\"><td>16</td><td>8.008</td><td>R$ 48.048,00</td><td>0,016%</td></tr><tr class=\"\"><td>17</td><td>12.376</td><td>R$ 74.256,00</td><td>0,0247%</td></tr><tr class=\"\"><td>18</td><td>18.564</td><td>R$ 111.384,00</td><td>0,0371%</td></tr><tr class=\"\"><td>19</td><td>27.132</td><td>R$ 162.792,00</td><td>0,0542%</td></tr><tr class=\"\"><td>20</td><td>38.760</td><td>R$ 232.560,00</td><td>0,0774%</td></tr>"
+    },
+    "tPreco": {
+      "text": "6,00",
+      "html": ""
+    }
+  },
+  "50.000.000|6": {
+    "lJogos": {
+      "text": "8.333.333",
+      "html": ""
+    },
+    "lComb": {
+      "text": "8.333.333",
+      "html": ""
+    },
+    "lSena": {
+      "text": "",
+      "html": "8.333.333 em 50.063.860<small>16,6%</small>"
+    },
+    "lQuina": {
+      "text": "",
+      "html": "100%"
+    },
+    "lQuadra": {
+      "text": "",
+      "html": "100%"
+    },
+    "lPacote": {
+      "text": "",
+      "html": "1 prêmio<small>1 sena</small>"
+    },
+    "lTroco": {
+      "text": "R$ 2,00",
+      "html": ""
+    },
+    "rJogos": {
+      "text": "223",
+      "html": ""
+    },
+    "rDesc": {
+      "text": "jogos: 214× de 20 números + 1× de 19 números + 1× de 16 números + 1× de 14 números + 1× de 11 números + 1× de 9 números + 4× de 6 números",
+      "html": ""
+    },
+    "rComb": {
+      "text": "8.333.333",
+      "html": ""
+    },
+    "rSena": {
+      "text": "",
+      "html": "8.333.333 em 50.063.860<small>16,6%</small>"
+    },
+    "rQuina": {
+      "text": "",
+      "html": "94,2%<small>1 em 1</small>"
+    },
+    "rQuadra": {
+      "text": "",
+      "html": "100%<small>1 em 1</small>"
+    },
+    "rPacote": {
+      "text": "",
+      "html": "1.450 prêmios<small>1 sena + 84 quinas + 1.365 quadras</small>"
+    },
+    "rTroco": {
+      "text": "R$ 2,00",
+      "html": ""
+    },
+    "tJl": {
+      "text": "",
+      "html": "8.333.333<small>de 6 números</small>"
+    },
+    "tJr": {
+      "text": "",
+      "html": "223<small>o maior com 20 números</small>"
+    },
+    "tJd": {
+      "text": "",
+      "html": "<span class=\"tie\">8.333.110 jogos a menos na direita</span>"
+    },
+    "dComb": {
+      "text": "",
+      "html": "<span class=\"tie\">Igual</span>"
+    },
+    "dSena": {
+      "text": "",
+      "html": "<span class=\"tie\">Igual · 0% a mais</span>"
+    },
+    "dQuina": {
+      "text": "",
+      "html": "<span class=\"gl\">Esquerda</span> 1,1× maior"
+    },
+    "dQuadra": {
+      "text": "",
+      "html": "<span class=\"gl\">Esquerda</span> 1× maior"
+    },
+    "dPacote": {
+      "text": "",
+      "html": "<span class=\"gr\">Direita</span> 1.450× mais prêmios"
+    },
+    "dTroco": {
+      "text": "",
+      "html": "<span class=\"tie\">Igual</span>"
+    },
+    "vMain": {
+      "text": "Digite um valor a partir de R$ 6,00",
+      "html": "0% — <span class=\"win\">a chance da sena é a mesma</span>"
+    },
+    "vText": {
+      "text": "",
+      "html": "Com R$ 50.000.000,00 você cobre <b>8.333.333</b> combinações dos dois jeitos. O que muda é o resto: a esquerda tem mais chance de ganhar <i>algum</i> prêmio, e a direita, se acertar a sena, leva também 84 quinas e 1.365 quadras no mesmo bilhete."
+    },
+    "tabela": {
+      "text": "",
+      "html": "<tr class=\"\"><td>6</td><td>1</td><td>R$ 6,00</td><td>0,000002%</td></tr><tr class=\"\"><td>7</td><td>7</td><td>R$ 42,00</td><td>0,000014%</td></tr><tr class=\"\"><td>8</td><td>28</td><td>R$ 168,00</td><td>0,0000559%</td></tr><tr class=\"\"><td>9</td><td>84</td><td>R$ 504,00</td><td>0,000168%</td></tr><tr class=\"\"><td>10</td><td>210</td><td>R$ 1.260,00</td><td>0,000419%</td></tr><tr class=\"\"><td>11</td><td>462</td><td>R$ 2.772,00</td><td>0,000923%</td></tr><tr class=\"\"><td>12</td><td>924</td><td>R$ 5.544,00</td><td>0,00185%</td></tr><tr class=\"\"><td>13</td><td>1.716</td><td>R$ 10.296,00</td><td>0,00343%</td></tr><tr class=\"\"><td>14</td><td>3.003</td><td>R$ 18.018,00</td><td>0,006%</td></tr><tr class=\"\"><td>15</td><td>5.005</td><td>R$ 30.030,00</td><td>0,01%</td></tr><tr class=\"\"><td>16</td><td>8.008</td><td>R$ 48.048,00</td><td>0,016%</td></tr><tr class=\"\"><td>17</td><td>12.376</td><td>R$ 74.256,00</td><td>0,0247%</td></tr><tr class=\"\"><td>18</td><td>18.564</td><td>R$ 111.384,00</td><td>0,0371%</td></tr><tr class=\"\"><td>19</td><td>27.132</td><td>R$ 162.792,00</td><td>0,0542%</td></tr><tr class=\"hl\"><td>20</td><td>38.760</td><td>R$ 232.560,00</td><td>0,0774%</td></tr>"
+    },
+    "tPreco": {
+      "text": "6,00",
+      "html": ""
+    }
+  },
+  "1.000|4,5": {
+    "lJogos": {
+      "text": "250",
+      "html": ""
+    },
+    "lComb": {
+      "text": "250",
+      "html": ""
+    },
+    "lSena": {
+      "text": "",
+      "html": "250 em 50.063.860<small>0,000499%</small>"
+    },
+    "lQuina": {
+      "text": "",
+      "html": "0,162%<small>1 em 617</small>"
+    },
+    "lQuadra": {
+      "text": "",
+      "html": "10,3%<small>1 em 10</small>"
+    },
+    "lPacote": {
+      "text": "",
+      "html": "1 prêmio<small>1 sena</small>"
+    },
+    "lTroco": {
+      "text": "R$ 0,00",
+      "html": ""
+    },
+    "rJogos": {
+      "text": "8",
+      "html": ""
+    },
+    "rDesc": {
+      "text": "jogos: 1× de 10 números + 1× de 8 números + 1× de 7 números + 5× de 6 números",
+      "html": ""
+    },
+    "rComb": {
+      "text": "250",
+      "html": ""
+    },
+    "rSena": {
+      "text": "",
+      "html": "250 em 50.063.860<small>0,000499%</small>"
+    },
+    "rQuina": {
+      "text": "",
+      "html": "0,0369%<small>1 em 2.707</small>"
+    },
+    "rQuadra": {
+      "text": "",
+      "html": "1,04%<small>1 em 96</small>"
+    },
+    "rPacote": {
+      "text": "",
+      "html": "115 prêmios<small>1 sena + 24 quinas + 90 quadras</small>"
+    },
+    "rTroco": {
+      "text": "R$ 0,00",
+      "html": ""
+    },
+    "tJl": {
+      "text": "",
+      "html": "250<small>de 6 números</small>"
+    },
+    "tJr": {
+      "text": "",
+      "html": "8<small>o maior com 10 números</small>"
+    },
+    "tJd": {
+      "text": "",
+      "html": "<span class=\"tie\">242 jogos a menos na direita</span>"
+    },
+    "dComb": {
+      "text": "",
+      "html": "<span class=\"tie\">Igual</span>"
+    },
+    "dSena": {
+      "text": "",
+      "html": "<span class=\"tie\">Igual · 0% a mais</span>"
+    },
+    "dQuina": {
+      "text": "",
+      "html": "<span class=\"gl\">Esquerda</span> 4,4× maior"
+    },
+    "dQuadra": {
+      "text": "",
+      "html": "<span class=\"gl\">Esquerda</span> 9,9× maior"
+    },
+    "dPacote": {
+      "text": "",
+      "html": "<span class=\"gr\">Direita</span> 115× mais prêmios"
+    },
+    "dTroco": {
+      "text": "",
+      "html": "<span class=\"tie\">Igual</span>"
+    },
+    "vMain": {
+      "text": "Digite um valor a partir de R$ 6,00",
+      "html": "0% — <span class=\"win\">a chance da sena é a mesma</span>"
+    },
+    "vText": {
+      "text": "",
+      "html": "Com R$ 1.000,00 você cobre <b>250</b> combinações dos dois jeitos. O que muda é o resto: a esquerda tem mais chance de ganhar <i>algum</i> prêmio, e a direita, se acertar a sena, leva também 24 quinas e 90 quadras no mesmo bilhete."
+    },
+    "tabela": {
+      "text": "",
+      "html": "<tr class=\"\"><td>6</td><td>1</td><td>R$ 4,00</td><td>0,000002%</td></tr><tr class=\"\"><td>7</td><td>7</td><td>R$ 28,00</td><td>0,000014%</td></tr><tr class=\"\"><td>8</td><td>28</td><td>R$ 112,00</td><td>0,0000559%</td></tr><tr class=\"\"><td>9</td><td>84</td><td>R$ 336,00</td><td>0,000168%</td></tr><tr class=\"hl\"><td>10</td><td>210</td><td>R$ 840,00</td><td>0,000419%</td></tr><tr class=\"\"><td>11</td><td>462</td><td>R$ 1.848,00</td><td>0,000923%</td></tr><tr class=\"\"><td>12</td><td>924</td><td>R$ 3.696,00</td><td>0,00185%</td></tr><tr class=\"\"><td>13</td><td>1.716</td><td>R$ 6.864,00</td><td>0,00343%</td></tr><tr class=\"\"><td>14</td><td>3.003</td><td>R$ 12.012,00</td><td>0,006%</td></tr><tr class=\"\"><td>15</td><td>5.005</td><td>R$ 20.020,00</td><td>0,01%</td></tr><tr class=\"\"><td>16</td><td>8.008</td><td>R$ 32.032,00</td><td>0,016%</td></tr><tr class=\"\"><td>17</td><td>12.376</td><td>R$ 49.504,00</td><td>0,0247%</td></tr><tr class=\"\"><td>18</td><td>18.564</td><td>R$ 74.256,00</td><td>0,0371%</td></tr><tr class=\"\"><td>19</td><td>27.132</td><td>R$ 108.528,00</td><td>0,0542%</td></tr><tr class=\"\"><td>20</td><td>38.760</td><td>R$ 155.040,00</td><td>0,0774%</td></tr>"
+    },
+    "tPreco": {
+      "text": "4,00",
+      "html": ""
+    }
+  },
+  "resolver": "14e75a9a91a8679b855ab0fc7e812d069006ab9b76d349071ef9edfe99f3a8f2"
+}
