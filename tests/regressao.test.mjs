@@ -22,3 +22,9 @@ for (const caso of Object.keys(baseline).filter(c => c !== 'resolver')) {
 test('resolver de escolher.js não mudou', () => {
   assert.strictEqual(hashResolver(), baseline.resolver);
 });
+
+test('value inicial vem do atributo HTML', () => {
+  const sim = carregarSimulador(path.join(raiz, 'index.html'));
+  assert.strictEqual(sim.valorInicial('valor'), '1.000');
+  assert.strictEqual(sim.valorInicial('preco'), '6');
+});

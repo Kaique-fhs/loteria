@@ -9,7 +9,10 @@ export const IDS_SAIDA = ['lJogos','lComb','lSena','lQuina','lQuadra','lPacote',
 
 function elemento(valorInicial = '') {
   const el = {
-    textContent: '', innerHTML: '', value: valorInicial, hidden: false,
+    _t: '', _h: '',
+    get textContent() { return el._t; }, set textContent(v) { el._t = String(v); el._h = ''; },
+    get innerHTML() { return el._h; }, set innerHTML(v) { el._h = String(v); el._t = ''; },
+    value: valorInicial, hidden: false,
     style: {}, dataset: {}, children: [], offsetTop: 0, className: '',
     classList: {
       add() {}, remove() {}, toggle() {}, contains() { return false; },
@@ -28,7 +31,7 @@ export function carregarSimulador(htmlPath) {
   const elementos = new Map();
   const getById = id => {
     if (!elementos.has(id)) {
-      const re = new RegExp('id="' + id + '"[^>]*?\svalue="([^"]*)"');
+      const re = new RegExp(`id="${id}"[^>]*? value="([^"]*)"`);
       const mm = html.match(re);
       elementos.set(id, elemento(mm ? mm[1] : ''));
     }
@@ -42,8 +45,10 @@ export function carregarSimulador(htmlPath) {
   };
   const window = { addEventListener() {}, scrollY: 0, scrollTo() {} };
   const ctx = vm.createContext({ document, window, location: { hash: '' }, Math, console });
+  const valoresIniciais = { valor: getById('valor').value, preco: getById('preco').value };
   vm.runInContext(m[1] + '\n;globalThis.__render = render;', ctx);
   return {
+    valorInicial(id) { return valoresIniciais[id]; },
     definirValor(v, preco) {
       getById('valor').value = v;
       if (preco !== undefined) getById('preco').value = preco;
