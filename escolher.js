@@ -227,7 +227,7 @@ function analisar(){
     <div class="it"><span>Até 31 · acima de 31</span><b>${ate31} · ${n-ate31}</b></div>
     <div class="it"><span>Soma dos números</span><b>${soma}</b></div>
     <div class="it full"><span>Risco de dividir o prêmio</span>${tags}
-      <div class="hist" style="margin-top:6px">${ate31===n ? 'Em 2018 as seis dezenas foram até 33 e o prêmio foi dividido entre <b>52 ganhadores</b> (R$ 5,8 milhões cada). Em 2021, com 46 e 32 no jogo, foram só 2 ganhadores (R$ 189 milhões cada).' : 'Jogos com números acima de 31 costumam ter menos gente apostando igual, então o prêmio tende a ser dividido com menos pessoas.'}</div>
+      <div class="hist">${ate31===n ? 'Em 2018 as seis dezenas foram até 33 e o prêmio foi dividido entre <b>52 ganhadores</b> (R$ 5,8 milhões cada). Em 2021, com 46 e 32 no jogo, foram só 2 ganhadores (R$ 189 milhões cada).' : 'Jogos com números acima de 31 costumam ter menos gente apostando igual, então o prêmio tende a ser dividido com menos pessoas.'}</div>
     </div>
     <div class="it full"><span>Se você tivesse jogado este jogo nas Viradas passadas</span>
       <div class="hist">${melhor ? `Melhor resultado: <b>${melhor} acerto${melhor>1?'s':''}</b> em ${melhores.join(', ')}.` : 'Nenhum acerto em nenhuma edição.'}
@@ -250,8 +250,8 @@ function desenharResultados(){
   const lista = VIRADAS.slice().sort((a,b)=>b.ano-a.ano);
   const maxG = Math.max(...VIRADAS.map(v=>v.g6));
   $('rBody').innerHTML = lista.map(v => `
-    <tr class="${v.g6===maxG?'top':''}">
-      <td><b>${v.ano}</b>${v.data.endsWith(String(v.ano)) ? '' : `<small style="display:block;color:var(--mut)">sorteio em ${v.data}</small>`}</td>
+    <tr class="${v.g6===maxG?'chave':''}">
+      <td><b>${v.ano}</b>${v.data.endsWith(String(v.ano)) ? '' : `<small>sorteio em ${v.data}</small>`}</td>
       <td>${v.concurso}</td>
       <td>${bolas(v.dezenas)}</td>
       <td>${v.g6 ? fmt(v.g6) : 'Acumulou'}</td>
@@ -263,9 +263,9 @@ function desenharResultados(){
   const recorde = VIRADAS.find(v => v.g6 === maxG);
   const ult = lista[0];
   $('destaques').innerHTML = `
-    <div><b>${brl(maior.p6)}</b><span>maior prêmio por ganhador (${maior.ano}, ${maior.g6} ganhadores)</span></div>
-    <div><b>${recorde.g6} ganhadores</b><span>em ${recorde.ano}, com as dezenas ${recorde.dezenas.join(', ')}: todas até 33, faixa muito usada por quem joga datas. Cada um levou ${brl(recorde.p6)}.</span></div>
-    <div><b>${brl(ult.arrecadado)}</b><span>arrecadados na edição de ${ult.ano}, a maior da série</span></div>`;
+    <div><b class="titulo">${brl(maior.p6)}</b><span class="rotulo">maior prêmio por ganhador (${maior.ano}, ${maior.g6} ganhadores)</span></div>
+    <div><b class="titulo">${recorde.g6} ganhadores</b><span class="rotulo">em ${recorde.ano}, com as dezenas ${recorde.dezenas.join(', ')}: todas até 33, faixa muito usada por quem joga datas. Cada um levou ${brl(recorde.p6)}.</span></div>
+    <div><b class="titulo">${brl(ult.arrecadado)}</b><span class="rotulo">arrecadados na edição de ${ult.ano}, a maior da série</span></div>`;
 
   const cont = Array(61).fill(0); VIRADAS.forEach(v => v.dezenas.forEach(d => cont[d]++));
   const mx = Math.max(...cont);

@@ -21,6 +21,13 @@ for (const caso of Object.keys(baseline).filter(c => c !== 'resolver')) {
     for (const id of IDS_SAIDA) {
       if (MUDARAM.includes(id)) continue;
       const esperado = id === 'lComb2' ? baseline[caso].lComb : baseline[caso][id];
+      if (id === 'tabela') {
+        // a linha destacada mudou de classe (tr.hl vira tr.chave): compara só o texto das células
+        const semMarcas = h => h.replace(/<[^>]*>/g, '|');
+        assert.strictEqual(s[id].text, esperado.text, id);
+        assert.strictEqual(semMarcas(s[id].html), semMarcas(esperado.html), id);
+        continue;
+      }
       assert.deepStrictEqual(s[id], esperado, id);
     }
     for (const id of IDS_SAIDA) {

@@ -44,3 +44,13 @@ test('Jogo de 7: equação, botão de repetir oculto e destaque tipográfico dos
 test('o texto das abas não usa mais "esquerda"/"direita"', () => {
   assert.ok(!/esquerda|direita/i.test(html));
 });
+
+test('estilo.css não tem mais a seção LEGADO', () => {
+  const css = fs.readFileSync(path.join(raiz, 'estilo.css'), 'utf8');
+  assert.ok(!css.includes('LEGADO'));
+});
+
+test('Preços: a linha do maior volante usa tr.chave e a tabela usa .tabela', () => {
+  assert.ok(!/class="\$\{n===nm\?'hl'/.test(html) && html.includes("n===nm?'chave'"), 'template de render()');
+  assert.ok(/<table class="tabela">\s*<thead><tr><th>Números/.test(html), 'tabela de preços com .tabela');
+});
