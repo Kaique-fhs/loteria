@@ -32,3 +32,15 @@ test('todo href="#..." interno aponta para uma aba', () => {
   const hrefs = [...html.matchAll(/href="#([^"]*)"/g)].map(m => m[1]);
   for (const h of hrefs) assert.ok(ESPERADAS.includes(h), 'href #' + h);
 });
+
+test('Jogo de 7: equação, botão de repetir oculto e destaque tipográfico dos bilhetes', () => {
+  assert.ok(html.includes('id="seteEq"'), 'id seteEq');
+  assert.ok(html.includes('id="seteDeNovo"'), 'id seteDeNovo');
+  assert.ok(/id="seteDeNovo"[^>]*\bhidden\b|\bhidden\b[^>]*id="seteDeNovo"/.test(html), 'seteDeNovo começa hidden');
+  assert.ok(html.includes('7 jogos × R$ 6 = R$ 42 · 1 em 7.151.980'), 'texto da equação');
+  assert.ok(/class="[^"]*\bdestaque-tipo\b[^"]*"[^>]*>\s*50\.063\.860 bilhetes\s*</.test(html), 'destaque-tipo com 50.063.860 bilhetes');
+});
+
+test('o texto das abas não usa mais "esquerda"/"direita"', () => {
+  assert.ok(!/esquerda|direita/i.test(html));
+});

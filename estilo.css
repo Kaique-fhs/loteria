@@ -156,6 +156,53 @@ a{color:inherit}
 .nota input:focus-visible{outline-offset:3px}
 .capa-link{margin-top:var(--e6)}
 
+/* Bolas: usadas no Jogo de 7, em Escolher e em Resultados */
+.ball{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;line-height:1;background:var(--laranja);color:var(--azul);font-variant-numeric:tabular-nums}
+.ball.sm{width:26px;height:26px;font-size:12px}
+.ball.grande{width:48px;height:48px;font-size:18px}
+.ball.off{background:transparent;color:rgba(199,195,189,.45);border:1px dashed rgba(199,195,189,.45)} /* derivação do Cinza Claro, não consta no manual */
+
+/* Jogo de 7: sete bolas à esquerda, sete jogos à direita, equação em título e duas notas */
+.sete-grade{align-items:start;row-gap:var(--e6)}
+.sete-vol,.sete-lista{min-width:0}
+@media (min-width:960px){
+  .sete-vol{grid-column:1 / span 5}
+  .sete-lista{grid-column:6 / span 7}
+}
+.sete .rotulo{margin:0 0 var(--e3)}
+.sete-bolas{display:flex;flex-wrap:wrap;gap:var(--e2)}
+.sete .jogo{display:flex;align-items:center;gap:var(--e1);padding:var(--e2) 0;border-bottom:1px solid var(--linha)}
+.sete .jogo:last-child{border-bottom:0}
+.sete .jogo .n{width:64px;flex:none;font-size:var(--fs-rotulo);font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--cinza-escuro)}
+.sete-eq{margin:var(--e7) 0 0;overflow-wrap:break-word}
+.sete-de-novo{margin-top:var(--e4)}
+.sete-notas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e6) var(--e7);margin-top:var(--e7);padding-top:var(--e6);border-top:1px solid var(--linha)}
+.sete-notas .rotulo{display:block;margin-bottom:var(--e2)}
+.sete-notas h3{margin:0 0 var(--e3)}
+.sete-notas p{margin:0;color:var(--cinza-claro);max-width:64ch}
+@media (max-width:759px){
+  .sete-notas{grid-template-columns:minmax(0,1fr)}
+  .ball.grande{width:40px;height:40px;font-size:16px}
+  .ball.sm{width:24px;height:24px;font-size:11px}
+  .sete .jogo{flex-wrap:wrap}
+  .sete .jogo .n{width:100%;margin-bottom:2px}
+}
+
+/* Por que é igual: uma coluna de 64ch, destaque tipográfico solto e tabela no plano */
+.editorial{max-width:64ch}
+.ed-secao{margin-bottom:var(--e7)}
+.ed-secao .rotulo{display:block;margin-bottom:var(--e2)}
+.ed-secao h3{margin:0 0 var(--e4)}
+.ed-secao p{margin:0 0 var(--e4);color:var(--cinza-claro)}
+.ed-secao p b,.ed-secao p i{color:var(--branco)}
+.destaque-tipo{margin:0 0 var(--e7);color:var(--laranja);overflow-wrap:break-word}
+.cart{margin:var(--e5) 0}
+.cart th,.cart td{text-align:left}
+.cart td:nth-child(2){white-space:nowrap}
+.cart td.ok{color:var(--cinza-claro)}
+.cart td.bad{color:var(--laranja);font-weight:700}
+@media (max-width:520px){ .cart td:nth-child(2){white-space:normal} }
+
 /* ===== LEGADO — removido nas Tasks 3 a 5 ===== */
 @media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto} }
 :root{
@@ -177,32 +224,7 @@ th:first-child,td:first-child{text-align:left}
 th{color:var(--mut);font-weight:600}
 tr.hl td{color:var(--right);font-weight:700}
 .tie{color:var(--cinza-claro)} .gl{color:var(--left)} .gr{color:var(--right)}
-.sete{margin-top:24px;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px}
-.sete h3{margin:0 0 8px;color:var(--laranja)}
-.sete .lead{color:var(--mut);max-width:820px;margin:0 0 18px}
-.sete .lead b{color:var(--txt)}
-.sete .lbl{font-size:13px;color:var(--mut);margin-bottom:8px}
-.sete-grid{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:20px;align-items:center}
-.sete-arrow{font-size:40px;font-weight:800;color:var(--laranja)}
-.balls{display:flex;gap:6px;flex-wrap:wrap}
-.ball{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--laranja);color:var(--azul);font-variant-numeric:tabular-nums}
-.ball.off{background:transparent;color:rgba(199,195,189,.45);border:1px dashed rgba(199,195,189,.45)}
-.ball.sm{width:26px;height:26px;font-size:12px}
-.jogo{display:flex;align-items:center;gap:5px;padding:4px 0;border-bottom:1px dashed var(--line)}
-.jogo:last-child{border-bottom:0}
-.jogo .n{width:58px;font-size:12px;color:var(--mut);flex:none}
 .ball.sm.on{background:var(--cinza-claro);color:var(--azul)}
-.sete-notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:18px}
-.sete-notes > div{background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:14px}
-.sete-notes h4{margin:0 0 6px;font-size:15px}
-.sete-notes p{margin:0;color:var(--mut);font-size:14px}
-@media (max-width:760px){
-  .sete-grid{grid-template-columns:minmax(0,1fr);gap:12px}
-  .sete-arrow{display:none}
-  .sete-notes{grid-template-columns:minmax(0,1fr)}
-  .sete{padding:16px}
-  .ball.sm{width:24px;height:24px;font-size:11px}
-}
 [hidden]{display:none!important}
 .next{display:inline-block;margin-top:6px;padding:10px 18px;border-radius:99px;background:var(--laranja);color:var(--azul);text-decoration:none;font-weight:700}
 .tab > .next{margin-top:20px}
@@ -215,9 +237,6 @@ tr.hl td{color:var(--right);font-weight:700}
 .next:hover{filter:brightness(1.08)}
 section.explain{grid-template-columns:minmax(0,1fr)!important;max-width:880px;margin-left:auto;margin-right:auto}
 .explain p.sm{color:var(--mut);font-size:14px;margin-top:0}
-.cart td:nth-child(2){font-variant-numeric:tabular-nums;white-space:nowrap}
-.cart td.ok{color:var(--cinza-claro)} .cart td.bad{color:var(--laranja);font-weight:700}
-.cart th,.cart td{text-align:left}
 /* escolher números */
 .aviso{background:rgba(255,105,52,.12);border:1px solid var(--laranja);border-radius:16px;padding:14px 18px;margin-bottom:18px;color:var(--txt)}
 .esc-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}

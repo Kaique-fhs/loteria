@@ -57,57 +57,71 @@
   </div>
 
   <div class="tab" data-tab="jogo-de-7">
-  <section class="sete">
-    <h3>Como um jogo de 7 números vira 7 jogos de 6</h3>
+  <header class="cab-aba">
+    <span class="rotulo">02 — Jogo de 7</span>
+    <h2 class="titulo">Como um jogo de 7 números vira 7 jogos de 6</h2>
     <p class="lead">Um volante de 7 números cobre todas as combinações de 6 que dá para formar com eles, e são 7. Se as 6 dezenas sorteadas estiverem entre os seus 7 números, uma dessas combinações é exatamente o resultado. Por isso a Caixa cobra 7 × R$ 6 = <b>R$ 42</b>, e a chance divulgada para 7 números é <b>1 em 7.151.980</b>, que é 50.063.860 ÷ 7.</p>
-    <div class="sete-grid">
+  </header>
+  <section class="plano sete">
+    <div class="grade sete-grade">
       <div class="sete-vol">
-        <div class="lbl">Volante de 7 números</div>
-        <div class="balls" id="seteBolas"></div>
+        <p class="rotulo">Volante de 7 números</p>
+        <div class="sete-bolas" id="seteBolas"></div>
       </div>
-      <div class="sete-arrow" aria-hidden="true">=</div>
-      <div class="sete-list">
-        <div class="lbl">7 jogos de 6 números (o número apagado fica de fora)</div>
+      <div class="sete-lista">
+        <p class="rotulo">7 jogos de 6 números (o número apagado fica de fora)</p>
         <div id="seteJogos"></div>
       </div>
     </div>
-    <div class="sete-notes">
+    <p class="titulo sete-eq" id="seteEq">7 jogos × R$ 6 = R$ 42 · 1 em 7.151.980</p>
+    <button type="button" class="btn-fantasma sete-de-novo" id="seteDeNovo" hidden>Ver de novo</button>
+    <div class="sete-notas">
       <div>
-        <h4>A esquerda não precisa usar essas mesmas combinações</h4>
+        <span class="rotulo">Mesma chance</span>
+        <h3 class="subtitulo">Os jogos simples não precisam usar essas mesmas combinações</h3>
         <p>Quaisquer 7 jogos simples, desde que sejam todos diferentes, dão a mesma chance de 7 em 50.063.860. Toda combinação de 6 números tem a mesma probabilidade de sair: 1-2-3-4-5-6 vale tanto quanto 8-15-23-31-44-59.</p>
       </div>
       <div>
-        <h4>É aqui que nasce a diferença nos prêmios menores</h4>
+        <span class="rotulo">Prêmios menores</span>
+        <h3 class="subtitulo">É aqui que nasce a diferença nos prêmios menores</h3>
         <p>Os 7 jogos do volante de 7 números são quase idênticos: cada um compartilha 5 números com os outros, então acertam ou erram juntos. Já 7 jogos simples escolhidos livremente costumam ter números bem diferentes e cobrem mais terreno para quina e quadra. Na sena só conta quantas combinações distintas você tem, e isso é igual nos dois casos.</p>
       </div>
     </div>
   </section>
-  <a class="next" href="#por-que">E se eu escolher os números do meu jeito? →</a>
+  <a class="btn-fantasma capa-link" href="#por-que">E se eu escolher os números do meu jeito? →</a>
   </div>
 
   <div class="tab" data-tab="por-que">
-  <section class="explain">
-    <div class="box">
-      <h3>Pense numa rifa</h3>
+  <header class="cab-aba">
+    <span class="rotulo">03 — Por que é igual</span>
+    <h2 class="titulo">Por que 7 jogos simples e um jogo de 7 números dão a mesma chance na sena</h2>
+  </header>
+  <section class="plano editorial">
+    <div class="ed-secao">
+      <span class="rotulo">Rifa</span>
+      <h3 class="subtitulo">Pense numa rifa</h3>
       <p>A Mega é uma rifa com <b>50.063.860 bilhetes</b>, um para cada combinação de 6 números. O sorteio tira um bilhete só.</p>
       <p>O volante de 7 números compra 7 bilhetes vizinhos, parecidos entre si, como os bilhetes 101 a 107. Sete jogos escolhidos do seu jeito compram 7 bilhetes espalhados, como os de números 8.302, 1.200.455 e 33.010.987. Nos dois casos você tem 7 bilhetes, e cada bilhete tem a mesma chance de ser o sorteado.</p>
       <p>O volante parece ter uma folga, um número a mais para errar. Só que, para ganhar a sena, as 6 dezenas sorteadas precisam estar <b>todas</b> dentro dos seus 7, e isso acontece em apenas 7 dos 50 milhões de resultados. Essa folga custa R$ 42, o mesmo preço dos 7 jogos simples.</p>
     </div>
-    <div class="box">
-      <h3>Escolher do seu jeito não atrapalha</h3>
+    <p class="destaque-tipo titulo">50.063.860 bilhetes</p>
+    <div class="ed-secao">
+      <span class="rotulo">Cartelas</span>
+      <h3 class="subtitulo">Escolher do seu jeito não atrapalha</h3>
       <p>Se duas cartelas diferem em <b>pelo menos um número</b>, são duas combinações diferentes, e as chances se somam. Só a cartela repetida é dinheiro jogado fora.</p>
-      <div class="tbl"><table class="cart">
+      <table class="tabela cart">
         <thead><tr><th>Cartela</th><th>Números</th><th>Conta como</th></tr></thead>
         <tbody>
           <tr><td>A</td><td>05 · 12 · 23 · 34 · 45 · <b>51</b></td><td class="ok">1 combinação</td></tr>
           <tr><td>B</td><td>05 · 12 · 23 · 34 · 45 · <b>58</b></td><td class="ok">outra combinação</td></tr>
           <tr><td>C</td><td>05 · 12 · 23 · 34 · 45 · 51</td><td class="bad">repetida (igual à A)</td></tr>
         </tbody>
-      </table></div>
+      </table>
       <p>Com escolha aleatória, repetir é raríssimo: em 7 jogos, a chance de dois saírem iguais é de cerca de 1 em 2,4 milhões. Datas de aniversário, números da sorte ou jogos feitos por pessoas diferentes também não mudam a chance de acertar, desde que as cartelas não se repitam.</p>
     </div>
-    <div class="box">
-      <h3>Qualquer tamanho de volante segue a mesma regra</h3>
+    <div class="ed-secao">
+      <span class="rotulo">Regra geral</span>
+      <h3 class="subtitulo">Qualquer tamanho de volante segue a mesma regra</h3>
       <p>Um jogo de <i>n</i> números cobre C(<i>n</i>,6) combinações e custa C(<i>n</i>,6) × R$ 6. Com o mesmo dinheiro você sempre compra o <b>mesmo número de combinações</b>, logo a mesma chance de acertar as 6 dezenas.</p>
       <p>O que muda é a <b>distribuição</b>. Os jogos grandes compartilham números, então quando dão certo dão muito certo (vários prêmios juntos), e quando dão errado erram juntos. Os jogos simples espalham o risco, então têm mais chance de pegar <i>alguma</i> quadra ou quina, mas pagam menos quando a sena sai.</p>
     </div>
@@ -318,9 +332,9 @@ function render(){
 // exemplo fixo: volante 1..7 e os 7 jogos de 6
 (function(){
   const nums=[1,2,3,4,5,6,7];
-  $('seteBolas').innerHTML = nums.map(n=>`<span class="ball">${n}</span>`).join('');
+  $('seteBolas').innerHTML = nums.map(n=>`<span class="ball grande">${n}</span>`).join('');
   $('seteJogos').innerHTML = nums.map((fora,i)=>
-    `<div class="jogo"><span class="n">Jogo ${i+1}</span>${nums.map(n=>`<span class="ball sm ${n===fora?'off':'on'}">${n}</span>`).join('')}</div>`
+    `<div class="jogo" data-i="${i}"><span class="n">Jogo ${i+1}</span>${nums.map(n=>`<span class="ball sm ${n===fora?'off':'on'}">${n}</span>`).join('')}</div>`
   ).join('');
 })();
 
