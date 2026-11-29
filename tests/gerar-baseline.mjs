@@ -9,7 +9,7 @@ const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const CASOS = [['42','6'],['1.000','6'],['250.000','6'],['0','6'],['3','6'],['50.000.000','6'],['1.000','4,5']];
 
 export function hashResolver() {
-  const js = fs.readFileSync(path.join(raiz, 'escolher.js'), 'utf8');
+  const js = fs.readFileSync(path.join(raiz, 'escolher.js'), 'utf8').replace(/\r\n/g, '\n'); // CRLF do checkout no Windows não conta como mudança
   const i = js.indexOf('function resolver');
   const f = js.indexOf('// Por que não dá');
   if (i < 0 || f < 0) throw new Error('trecho do resolver não encontrado');
