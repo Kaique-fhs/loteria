@@ -21,6 +21,7 @@
   function criarSequencia(raiz, opcoes) {
     var reduzido = !!(opcoes && opcoes.reduzido);
     var animacoes = [];
+    var tocou = false;  // antes da primeira exibição, cancelar() não pode tirar a espera (.aguarda): seria um quadro do estado final
 
     function anima(el, keyframes, opts) {
       if (!el || typeof el.animate !== 'function') return;
@@ -29,12 +30,14 @@
     }
 
     function cancelar() {
+      if (!tocou) return;
       animacoes.forEach(function (a) { a.cancel(); });
       animacoes = [];
       if (raiz.classList) raiz.classList.remove('aguarda');
     }
 
     function tocar() {
+      tocou = true;
       cancelar();
       if (reduzido) return;  // estado final direto; "Ver de novo" fica oculto
       var botao = raiz.querySelector('#seteDeNovo');

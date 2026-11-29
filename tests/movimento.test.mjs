@@ -117,3 +117,14 @@ test('carregar com DOM vazio e init rodando não lança erro', () => {
   const doc = { readyState: 'complete', addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null };
   assert.doesNotThrow(() => carregar(doc));
 });
+
+test('cancelar() antes de tocar() mantém a espera (sem quadro do estado final)', () => {
+  const { raiz, chamadas } = montarRaiz();
+  raiz.classList.add('aguarda');
+  const seq = M.criarSequencia(raiz, { reduzido: false });
+  seq.cancelar();
+  assert.strictEqual(raiz.classList.contains('aguarda'), true);
+  seq.tocar();
+  assert.strictEqual(raiz.classList.contains('aguarda'), false);
+  assert.ok(chamadas.length > 0);
+});
