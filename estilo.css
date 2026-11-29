@@ -56,20 +56,19 @@ a{color:inherit}
 .barra{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;justify-content:space-between;gap:var(--e5);
   padding:var(--e3) max(var(--gut),calc((100% - var(--max))/2));background:rgba(20,23,74,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--linha)}
 .barra .rotulo{white-space:nowrap;flex:none}
-.tabs{display:flex;gap:var(--e5);overflow-x:auto;scrollbar-width:none;min-width:0;padding:6px;margin:-6px}  /* folga para o anel de foco não ser cortado */
+.tabs{position:relative;display:flex;gap:var(--e1);overflow-x:auto;scrollbar-width:none;min-width:0;padding:6px;margin:-6px}  /* folga para o anel de foco não ser cortado */
 .tabs::-webkit-scrollbar{display:none}
-.tabs a{flex:none;padding:var(--e2) 0;color:var(--cinza-claro);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;
-  transition:transform var(--t-press) var(--ease-out),color 150ms ease}
-.tabs a:active{transform:scale(.97)}
-.tabs a[aria-current="page"]{color:var(--laranja)}
+.tabs a,.tabs-ativa span{flex:none;padding:var(--e2) 10px;color:var(--cinza-claro);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.tabs:not(.tem-indicador) a[aria-current="page"]{color:var(--laranja)}  /* sem JS: a aba atual fica laranja; com JS, quem pinta é a cópia .tabs-ativa */
 @media (hover:hover) and (pointer:fine){
   .tabs a:hover{color:var(--branco)}
-  .tabs a[aria-current="page"]:hover{color:var(--laranja)}
 }
 @media (max-width:759px){
   .barra{flex-wrap:wrap;gap:var(--e1) var(--e5);padding-block:var(--e2)}
   .barra .r-premio{display:none}
-  .tabs{width:100%;gap:var(--e4)}
+  .tabs{width:100%;gap:0}
+  .tabs-ativa{gap:0}
+  .tabs a,.tabs-ativa span{padding-inline:8px}
 }
 
 .wrap{max-width:var(--max);margin:0 auto;padding:var(--e6) var(--gut) var(--e8);
@@ -101,11 +100,9 @@ a{color:inherit}
 @media (max-width:520px){ .tabela th,.tabela td{padding:var(--e2) 4px;font-size:13px} }
 
 .btn,.btn-fantasma{display:inline-flex;align-items:center;justify-content:center;gap:var(--e2);font:inherit;font-weight:700;font-size:15px;line-height:1;
-  padding:14px 22px;border-radius:var(--r-controle);cursor:pointer;text-decoration:none;
-  transition:transform var(--t-press) var(--ease-out),filter 150ms ease,color 150ms ease,border-color 150ms ease}
+  padding:14px 22px;border-radius:var(--r-controle);cursor:pointer;text-decoration:none}
 .btn{background:var(--laranja);color:var(--azul);border:0}
 .btn-fantasma{background:transparent;color:var(--branco);border:1px solid var(--cinza-escuro)}
-.btn:active,.btn-fantasma:active,.chip:active{transform:scale(.97)}
 .btn:disabled,.btn-fantasma:disabled{opacity:.45;cursor:not-allowed}
 @media (hover:hover) and (pointer:fine){
   .btn:hover:not(:disabled){filter:brightness(1.06)}
@@ -113,8 +110,7 @@ a{color:inherit}
   .chip:hover{border-color:var(--laranja);color:var(--laranja)}
 }
 .chip{display:inline-flex;align-items:center;font:inherit;font-size:13px;font-weight:600;line-height:1;padding:8px 14px;border-radius:var(--r-pilula);
-  background:transparent;color:var(--cinza-claro);border:1px solid var(--linha);cursor:pointer;
-  transition:transform var(--t-press) var(--ease-out),color 150ms ease,border-color 150ms ease}
+  background:transparent;color:var(--cinza-claro);border:1px solid var(--linha);cursor:pointer}
 
 .so-leitor{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
@@ -269,3 +265,38 @@ p.sm{color:var(--cinza-claro);font-size:14px;margin:0 0 var(--e4);max-width:64ch
 @media (max-width:1099px){ .destaques{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:759px){ .analise{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:520px){ .freqs{grid-template-columns:minmax(0,1fr)} .volante{gap:4px} .volante button{font-size:12px;border-radius:8px} .filtros{padding:var(--e4)} }
+
+/* Movimento: lista fechada do spec. Só transform, opacity, filter (blur até 2px), cores e, no indicador das abas, clip-path. */
+
+/* 3 e 6. Toque e cores dos botões, chips, abas e números do volante */
+.btn,.btn-fantasma,.chip,.tabs a,.volante button{
+  transition:transform var(--t-press) var(--ease-out),color 150ms ease,background-color 150ms ease,border-color 150ms ease,filter 150ms ease}
+.btn:active,.btn-fantasma:active,.chip:active,.tabs a:active,.volante button:active{transform:scale(.97)}
+
+/* 2. Indicador das abas: cópia laranja da lista, recortada sobre a aba atual (rola junto, dentro do mesmo contêiner) */
+.tabs-ativa{position:absolute;top:0;left:0;bottom:0;display:flex;gap:var(--e1);padding:6px;width:max-content;pointer-events:none;user-select:none;
+  clip-path:inset(0 100% 0 0)}
+.tabs-ativa span{color:var(--laranja)}
+.tabs.pronto .tabs-ativa{transition:clip-path var(--t-ui) var(--ease-in-out)}
+
+/* 1. Entrada da capa: só na primeira carga da sessão (classe posta pelo movimento.js). Nada desliga pointer-events. */
+@keyframes sobe16{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes sobe8{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes surge{from{opacity:0}to{opacity:1}}
+.entrando .barra>.rotulo{animation:surge 400ms var(--ease-out) 0ms both}
+.entrando .capa-pergunta{animation:sobe16 600ms var(--ease-out) 0ms both}
+.entrando #chipsValor,.entrando #resposta{animation:sobe8 500ms var(--ease-out) 120ms both}
+.entrando .capa-tabela{animation:surge 500ms var(--ease-out) 200ms both}
+
+/* 5. Jogo de 7: a sequência é feita em WAAPI (movimento.js). Até tocar pela primeira vez, a seção espera invisível. */
+.sete .ball.off{color:var(--cinza-claro);border-color:var(--cinza-claro);opacity:.45}  /* estado final da sequência: bola de fora a .45 */
+.sete.aguarda #seteBolas,.sete.aguarda #seteJogos .jogo,.sete.aguarda #seteEq{opacity:0}
+
+/* Movimento reduzido: sem transform, fades de até 200ms, indicador sem deslizar */
+@media (prefers-reduced-motion:reduce){
+  .btn,.btn-fantasma,.chip,.tabs a,.volante button{transition:color 150ms ease,background-color 150ms ease,border-color 150ms ease,filter 150ms ease}
+  .btn:active,.btn-fantasma:active,.chip:active,.tabs a:active,.volante button:active{transform:none}
+  .tabs.pronto .tabs-ativa{transition:none}
+  .entrando .barra>.rotulo,.entrando .capa-pergunta,.entrando #chipsValor,.entrando #resposta,.entrando .capa-tabela{animation:surge 200ms ease 0ms both}
+  .sete.aguarda #seteBolas,.sete.aguarda #seteJogos .jogo,.sete.aguarda #seteEq{opacity:1}
+}
