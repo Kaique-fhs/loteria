@@ -1,14 +1,17 @@
 /* Base visual: tokens, estrutura, barra, abas e rodapé.
-   Paleta SIAN: Azul Naval (fundo), Laranja Elétrico (destaque), Cinza Escuro e Cinza Claro (apoio), branco no texto.
-   Os tons #1d2160, #14174a e rgba(199,195,189,.18) são derivação do Azul Naval, não constam no manual. */
-@font-face{font-family:"Supreme";src:url("fonts/Supreme-Variable.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
-@font-face{font-family:"Supreme";src:url("fonts/Supreme-VariableItalic.woff2") format("woff2");font-weight:100 800;font-style:italic;font-display:swap}
+   Identidade da apresentação "Eu sei a combinação" (Pecha Kucha Mega da Virada): fundo em diagonal azul → turquesa,
+   títulos em Century Gothic, bolas em esfera branca com número azul, laranja como preenchimento e dourado como destaque de texto.
+   Os tons do fundo são os da apresentação misturados 50% com #001a3d, para o texto corrido passar de 4,5:1 em toda a diagonal.
+   Laranja não vai em texto sobre o fundo (fica abaixo de 4,5:1): em texto o destaque é o dourado. */
 
 :root{
-  --azul:#24286E; --laranja:#FF6934; --cinza-escuro:#94958B; --cinza-claro:#C7C3BD; --branco:#fff;
-  --azul-fundo-2:#1d2160;                    /* derivação, não consta no manual */
-  --azul-painel:#14174a;                     /* derivação, não consta no manual */
-  --linha:rgba(199,195,189,.18);             /* derivação, não consta no manual */
+  --fundo:#003870; --painel:rgba(0,26,61,.45); --tinta:#00305c;   /* tinta: número/texto sobre laranja, dourado e bola branca */
+  --laranja:#f39200; --ouro:#ffc425; --celeste:#a6e4ff; --apagado:#b9d6ee; --apagado-2:rgba(185,214,238,.55); --branco:#fff;
+  --azul-bola:#005ca9;
+  --linha:rgba(255,255,255,.22);
+  --diagonal:linear-gradient(118deg,#003870 0%,#00417c 47%,#064f7a 47%,#115e75 100%);
+  --sombra-texto:0 2px 14px rgba(0,35,85,.35);
+  --fonte-titulo:"Century Gothic","Futura","Avenir Next","Segoe UI",system-ui,sans-serif;
 
   --fs-display:clamp(40px,6.4vw,96px);
   --fs-titulo:clamp(28px,3.4vw,48px);
@@ -29,36 +32,37 @@
 @media (min-width:900px){ :root{ --gut:48px } }
 
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:"Supreme",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:var(--fs-corpo);font-weight:400;line-height:1.55;
-  background:radial-gradient(1200px 600px at 50% -200px,#2f3486 0%,transparent 70%),var(--azul);color:var(--branco)} /* #2f3486: derivação, não consta no manual */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--azul)}
+html{-webkit-text-size-adjust:100%;background:var(--fundo)}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:var(--fs-corpo);font-weight:400;line-height:1.55;color:var(--branco)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--fundo)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--diagonal);pointer-events:none}  /* fixo: a diagonal fica parada na rolagem, também no iOS */
 h1,h2,h3{text-wrap:balance}
 b,td,th{font-variant-numeric:tabular-nums}
 a{color:inherit}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
 
 /* Escala tipográfica */
-.display{font-size:var(--fs-display);font-weight:750;line-height:.98;letter-spacing:-.035em}
+.display,.titulo,.destaque-tipo{font-family:var(--fonte-titulo);text-shadow:var(--sombra-texto)}
+.display{font-size:var(--fs-display);font-weight:700;line-height:.98;letter-spacing:-.035em}
 .titulo{font-size:var(--fs-titulo);font-weight:700;line-height:1.05;letter-spacing:-.02em}
 .subtitulo{font-size:var(--fs-subtitulo);font-weight:600;line-height:1.3}
-.rotulo{font-size:var(--fs-rotulo);font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--cinza-claro);line-height:1.4}
+.rotulo{font-size:var(--fs-rotulo);font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--celeste);line-height:1.4}
 .lead{max-width:64ch}
 
 /* Três superfícies */
 .plano{background:transparent}
-.painel{background:var(--azul-painel);border:0;border-radius:var(--r-controle);padding:var(--e5)}
+.painel{background:var(--painel);border:0;border-radius:var(--r-controle);padding:var(--e5)}
 
 /* Estrutura: barra fixa, grade de 12 colunas, rodapé */
 .barra{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;justify-content:space-between;gap:var(--e5);
-  padding:var(--e3) max(var(--gut),calc((100% - var(--max))/2));background:rgba(20,23,74,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--linha)}
+  padding:var(--e3) max(var(--gut),calc((100% - var(--max))/2));background:rgba(0,40,90,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--linha)}
 .barra .rotulo{white-space:nowrap;flex:none}
 .tabs{overflow-x:auto;scrollbar-width:none;min-width:0;padding:6px;margin:-6px}  /* folga para o anel de foco não ser cortado */
 .tabs::-webkit-scrollbar{display:none}
-.tabs-trilho{position:relative;display:flex;gap:var(--e1);width:max-content}  /* um só trilho: links e cópia laranja rolam e medem juntos */
-.tabs a,.tabs-ativa span{flex:none;padding:var(--e2) 10px;color:var(--cinza-claro);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
-.tabs:not(.tem-indicador) a[aria-current="page"]{color:var(--laranja)}  /* sem JS: a aba atual fica laranja; com JS, quem pinta é a cópia .tabs-ativa */
+.tabs-trilho{position:relative;display:flex;gap:var(--e1);width:max-content}  /* um só trilho: links e cópia dourada rolam e medem juntos */
+.tabs a,.tabs-ativa span{flex:none;padding:var(--e2) 10px;color:var(--apagado);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.tabs:not(.tem-indicador) a[aria-current="page"]{color:var(--ouro)}  /* sem JS: a aba atual fica dourada; com JS, quem pinta é a cópia .tabs-ativa */
 @media (hover:hover) and (pointer:fine){
   .tabs a:hover{color:var(--branco)}
 }
@@ -75,47 +79,41 @@ a{color:inherit}
 .grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--e5)}
 @media (max-width:959px){ .grade{grid-template-columns:minmax(0,1fr)} }
 
-.rodape{position:relative;margin-top:var(--e8);padding:var(--e7) var(--gut);border-top:1px solid var(--linha);overflow:hidden}
-.rodape .foot{max-width:var(--max);margin:0 auto;color:var(--cinza-claro);font-size:13px;line-height:1.6}
-.rodape img{position:absolute;left:0;bottom:0;width:120px;height:auto;display:block;pointer-events:none}
-@media (min-width:900px){
-  .rodape{padding-left:calc(var(--gut) + 120px)}
-  .rodape .foot{max-width:calc(var(--max) - 120px)}
-}
-@media (max-width:899px){ .rodape{padding-bottom:calc(var(--e7) + 48px)} .rodape img{width:96px} }
+.rodape{margin-top:var(--e8);padding:var(--e7) var(--gut);border-top:1px solid var(--linha);background:rgba(0,26,61,.35)}
+.rodape .foot{max-width:var(--max);margin:0 auto;color:var(--apagado);font-size:13px;line-height:1.6}
 
 /* Componentes de base */
 .cab-aba{margin:0 0 var(--e6)}
 .cab-aba .rotulo{display:block;margin-bottom:var(--e3)}
 .cab-aba .titulo{margin-bottom:var(--e4)}
-.cab-aba .lead{margin:0;color:var(--cinza-claro)}
+.cab-aba .lead{margin:0;color:var(--apagado)}
 
 .tabela{width:100%;border-collapse:collapse;font-size:14px;background:transparent}
 .tabela th,.tabela td{padding:var(--e3) var(--e2);border:0;border-bottom:1px solid var(--linha);text-align:right;vertical-align:middle}
 .tabela th:first-child,.tabela td:first-child{text-align:left}
-.tabela th{font-size:var(--fs-rotulo);font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--cinza-claro)}
-.tabela td small{display:block;font-weight:400;color:var(--cinza-claro);font-size:12px}
-.tabela tr.chave td:first-child{box-shadow:inset 3px 0 0 var(--laranja)}
+.tabela th{font-size:var(--fs-rotulo);font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--celeste)}
+.tabela td small{display:block;font-weight:400;color:var(--apagado);font-size:12px}
+.tabela tr.chave td:first-child{box-shadow:inset 3px 0 0 var(--ouro)}
 @media (max-width:520px){ .tabela th,.tabela td{padding:var(--e2) 4px;font-size:13px} }
 
 .btn,.btn-fantasma{display:inline-flex;align-items:center;justify-content:center;gap:var(--e2);font:inherit;font-weight:700;font-size:15px;line-height:1;
   padding:14px 22px;border-radius:var(--r-controle);cursor:pointer;text-decoration:none}
-.btn{background:var(--laranja);color:var(--azul);border:0}
-.btn-fantasma{background:transparent;color:var(--branco);border:1px solid var(--cinza-escuro)}
+.btn{background:var(--laranja);color:var(--tinta);border:0;box-shadow:0 8px 20px rgba(0,30,70,.35)}
+.btn-fantasma{background:transparent;color:var(--branco);border:2px solid var(--apagado-2)}
 .btn:disabled,.btn-fantasma:disabled{opacity:.45;cursor:not-allowed}
 @media (hover:hover) and (pointer:fine){
   .btn:hover:not(:disabled){filter:brightness(1.06)}
-  .btn-fantasma:hover:not(:disabled){border-color:var(--laranja);color:var(--laranja)}
-  .chip:hover{border-color:var(--laranja);color:var(--laranja)}
+  .btn-fantasma:hover:not(:disabled){border-color:var(--ouro);color:var(--ouro)}
+  .chip:hover{border-color:var(--ouro);color:var(--ouro)}
 }
 .chip{display:inline-flex;align-items:center;font:inherit;font-size:13px;font-weight:600;line-height:1;padding:8px 14px;border-radius:var(--r-pilula);
-  background:transparent;color:var(--cinza-claro);border:1px solid var(--linha);cursor:pointer}
+  background:transparent;color:var(--celeste);border:2px solid var(--celeste);cursor:pointer}  /* pílula como os filtros da apresentação */
 
 .so-leitor{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
 /* h1 da pergunta: título da capa; nas outras abas fica só para leitor de tela */
 #pergunta{font-size:var(--fs-subtitulo);font-weight:600;line-height:1.3;margin:0 0 var(--e4)}
-#pergunta span{color:var(--laranja)}
+#pergunta span{color:var(--ouro)}
 
 /* Simulador: a capa. Frase com o valor editável, resposta em destaque e tabela ao lado. */
 .capa{align-items:start;row-gap:var(--e6)}
@@ -126,19 +124,19 @@ a{color:inherit}
 }
 .capa .display{font-size:clamp(40px,min(6.4vw,9vh),96px);margin:0}
 .capa-pergunta{overflow-wrap:break-word}
-.capa-pergunta em{display:block;margin-top:var(--e2);font-size:var(--fs-titulo);line-height:1.1;letter-spacing:-.02em;font-style:italic;font-weight:500;color:var(--cinza-claro)}
-.capa-pergunta input{font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;font-variant-numeric:tabular-nums;
-  background:transparent;border:0;border-bottom:2px solid var(--laranja);border-radius:0;padding:0;margin:0;
+.capa-pergunta em{display:block;margin-top:var(--e2);font-size:var(--fs-titulo);line-height:1.1;letter-spacing:-.02em;font-style:italic;font-weight:500;color:var(--apagado)}
+.capa-pergunta input{font:inherit;text-shadow:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;font-variant-numeric:tabular-nums;
+  background:transparent;border:0;border-bottom:3px solid var(--ouro);border-radius:0;padding:0;margin:0;
   field-sizing:content;min-width:3ch;max-width:100%;width:auto}
-.capa-pergunta input:focus-visible{outline:3px solid var(--laranja);outline-offset:4px}
+.capa-pergunta input:focus-visible{outline:3px solid var(--ouro);outline-offset:4px}
 .capa-chips{display:flex;flex-wrap:wrap;gap:var(--e2);margin-top:var(--e5)}
 .capa-resposta{margin-top:var(--e5)}
-.resp-num{color:var(--laranja)}
+.resp-num{color:var(--ouro)}
 .resp-rotulo{margin:var(--e2) 0 0}
-.capa-resposta.vazia .resp-num{font-size:var(--fs-subtitulo);font-weight:600;line-height:1.3;letter-spacing:0;color:var(--cinza-claro)}
-.resp-comp{margin:var(--e3) 0 0;color:var(--cinza-claro);font-size:15px}
+.capa-resposta.vazia .resp-num{font-size:var(--fs-subtitulo);font-weight:600;line-height:1.3;letter-spacing:0;color:var(--apagado)}
+.resp-comp{margin:var(--e3) 0 0;color:var(--apagado);font-size:15px}
 .resp-comp b{color:var(--branco)}
-.resp-texto{margin:var(--e3) 0 0;max-width:56ch;color:var(--cinza-claro);font-size:14px;line-height:1.5}
+.resp-texto{margin:var(--e3) 0 0;max-width:56ch;color:var(--apagado);font-size:14px;line-height:1.5}
 .resp-texto:empty{display:none}
 .resp-texto b,.resp-texto i{color:var(--branco)}
 .capa-tabela .tabela th,.capa-tabela .tabela td{padding:var(--e2);line-height:1.3}
@@ -146,17 +144,24 @@ a{color:inherit}
 .capa-tabela .tabela th:first-child,.capa-tabela .tabela td:first-child{width:34%}
 .capa-tabela .tabela th abbr{text-decoration:none;cursor:help}
 .capa-tabela .tabela td small{margin-top:2px}
-.nota{margin:var(--e4) 0 0;font-size:13px;color:var(--cinza-claro)}
-.nota input{font:inherit;font-size:13px;color:var(--branco);background:transparent;border:0;border-bottom:1px solid var(--cinza-escuro);
+.nota{margin:var(--e4) 0 0;font-size:13px;color:var(--apagado)}
+.nota input{font:inherit;font-size:13px;color:var(--branco);background:transparent;border:0;border-bottom:1px solid var(--apagado-2);
   border-radius:0;padding:2px 4px;width:5ch;text-align:center}
 .nota input:focus-visible{outline-offset:3px}
 .capa-link{margin-top:var(--e6)}
 
 /* Bolas: usadas no Jogo de 7, em Escolher e em Resultados */
-.ball{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;line-height:1;background:var(--laranja);color:var(--azul);font-variant-numeric:tabular-nums}
+.ball{position:relative;overflow:hidden;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--fonte-titulo);font-weight:700;font-size:14px;line-height:1;
+  color:var(--azul-bola);font-variant-numeric:tabular-nums;
+  background:radial-gradient(circle at 34% 28%,#fff 0%,#fbfdff 20%,#e3ebf4 52%,#a9bccf 82%,#7f96ae 100%);
+  box-shadow:0 6px 10px rgba(0,30,70,.4),inset -3px -5px 8px rgba(0,40,90,.22),inset 2px 3px 5px rgba(255,255,255,.8)}
+.ball::after{content:"";position:absolute;left:17%;top:9%;width:38%;height:24%;border-radius:50%;pointer-events:none;transform:rotate(-28deg);
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.95) 0%,rgba(255,255,255,.4) 45%,rgba(255,255,255,0) 72%)}
 .ball.sm{width:26px;height:26px;font-size:12px}
 .ball.grande{width:48px;height:48px;font-size:18px}
-.ball.off{background:transparent;color:rgba(199,195,189,.45);border:1px dashed rgba(199,195,189,.45)} /* derivação do Cinza Claro, não consta no manual */
+.ball.off{color:rgba(255,255,255,.85);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset -3px -5px 8px rgba(0,40,90,.25);
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.38) 0%,rgba(255,255,255,.12) 55%,rgba(255,255,255,.05) 100%)}
+.ball.off::after{opacity:.45}
 
 /* Jogo de 7: sete bolas à esquerda, sete jogos à direita, equação em título e duas notas */
 .sete-grade{align-items:start;row-gap:var(--e6)}
@@ -169,13 +174,13 @@ a{color:inherit}
 .sete-bolas{display:flex;flex-wrap:wrap;gap:var(--e2)}
 .sete .jogo{display:flex;align-items:center;gap:var(--e1);padding:var(--e2) 0;border-bottom:1px solid var(--linha)}
 .sete .jogo:last-child{border-bottom:0}
-.sete .jogo .n{width:64px;flex:none;font-size:var(--fs-rotulo);font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--cinza-claro)}
+.sete .jogo .n{width:64px;flex:none;font-size:var(--fs-rotulo);font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--apagado)}
 .sete-eq{margin:var(--e7) 0 0;overflow-wrap:break-word}
 .sete-de-novo{margin-top:var(--e4)}
 .sete-notas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e6) var(--e7);margin-top:var(--e7);padding-top:var(--e6);border-top:1px solid var(--linha)}
 .sete-notas .rotulo{display:block;margin-bottom:var(--e2)}
 .sete-notas h3{margin:0 0 var(--e3)}
-.sete-notas p{margin:0;color:var(--cinza-claro);max-width:64ch}
+.sete-notas p{margin:0;color:var(--apagado);max-width:64ch}
 @media (max-width:759px){
   .sete-notas{grid-template-columns:minmax(0,1fr)}
   .ball.grande{width:40px;height:40px;font-size:16px}
@@ -189,24 +194,24 @@ a{color:inherit}
 .ed-secao{margin-bottom:var(--e7)}
 .ed-secao .rotulo{display:block;margin-bottom:var(--e2)}
 .ed-secao h3{margin:0 0 var(--e4)}
-.ed-secao p{margin:0 0 var(--e4);color:var(--cinza-claro)}
+.ed-secao p{margin:0 0 var(--e4);color:var(--apagado)}
 .ed-secao p b,.ed-secao p i{color:var(--branco)}
-.destaque-tipo{margin:0 0 var(--e7);color:var(--laranja);overflow-wrap:break-word}
+.destaque-tipo{margin:0 0 var(--e7);color:var(--ouro);overflow-wrap:break-word}
 .cart{margin:var(--e5) 0}
 .cart th,.cart td{text-align:left}
 .cart td:nth-child(2){white-space:nowrap}
-.cart td.ok{color:var(--cinza-claro)}
-.cart td.bad{color:var(--laranja);font-weight:700}
+.cart td.ok{color:var(--apagado)}
+.cart td.bad{color:var(--ouro);font-weight:700}
 @media (max-width:520px){ .cart td:nth-child(2){white-space:normal} }
 
 /* Apoio compartilhado: unidades, marcas de diferença do simulador, rolagem lateral de tabelas */
-p.sm{color:var(--cinza-claro);font-size:14px;margin:0 0 var(--e4);max-width:64ch}
+p.sm{color:var(--apagado);font-size:14px;margin:0 0 var(--e4);max-width:64ch}
 .tbl{overflow-x:auto}
-.tie{color:var(--cinza-claro)} .gl{color:var(--cinza-claro)} .gr{color:var(--laranja)}
-.ball.sm.on{background:var(--cinza-claro);color:var(--azul)}
+.tie{color:var(--apagado)} .gl{color:var(--apagado)} .gr{color:var(--ouro)}
+.ball.sm.on{color:var(--tinta);background:radial-gradient(circle at 34% 28%,#ffe0b0 0%,#ffb54d 20%,#f39200 55%,#c46e00 84%,#8f4f00 100%)}  /* bola laranja da apresentação */
 
 /* Escolher números: aviso em faixa, filtros em painel, volante e análise no plano */
-.faixa-aviso{margin:0 0 var(--e6);padding:var(--e1) 0 var(--e1) var(--e4);max-width:72ch;color:var(--branco);box-shadow:inset 3px 0 0 var(--laranja)}
+.faixa-aviso{margin:0 0 var(--e6);padding:var(--e1) 0 var(--e1) var(--e4);max-width:72ch;color:var(--branco);box-shadow:inset 3px 0 0 var(--ouro)}
 .esc-grid{align-items:start;row-gap:var(--e6)}
 .filtros,.meujogo{min-width:0}
 @media (min-width:960px){
@@ -214,52 +219,52 @@ p.sm{color:var(--cinza-claro);font-size:14px;margin:0 0 var(--e4);max-width:64ch
   .meujogo{grid-column:7 / span 6}
 }
 .filtros h3,.meujogo h3{margin:0 0 var(--e4)}
-.f{display:grid;gap:var(--e1);margin-bottom:var(--e3);font-size:14px;color:var(--cinza-claro)}
-.f small{color:var(--cinza-claro);font-size:12px}
-.f select,.f input{font:inherit;font-size:15px;color:var(--branco);background:var(--azul);border:1px solid var(--linha);border-radius:var(--r-controle);padding:var(--e2) var(--e3);width:100%}
-.chk{display:flex;gap:var(--e2);align-items:flex-start;font-size:14px;margin-bottom:var(--e3);color:var(--cinza-claro)}
-.chk input{margin-top:3px;accent-color:var(--laranja)}
+.f{display:grid;gap:var(--e1);margin-bottom:var(--e3);font-size:14px;color:var(--apagado)}
+.f small{color:var(--apagado);font-size:12px}
+.f select,.f input{font:inherit;font-size:15px;color:var(--branco);background:var(--fundo);border:1px solid var(--linha);border-radius:var(--r-controle);padding:var(--e2) var(--e3);width:100%}
+.chk{display:flex;gap:var(--e2);align-items:flex-start;font-size:14px;margin-bottom:var(--e3);color:var(--apagado)}
+.chk input{margin-top:3px;accent-color:var(--ouro)}
 .chk.bloq{opacity:.5}
-.opt-nota{font-size:12px;color:var(--cinza-claro);margin:calc(var(--e1) * -1) 0 var(--e3)}
+.opt-nota{font-size:12px;color:var(--apagado);margin:calc(var(--e1) * -1) 0 var(--e3)}
 .acoes{display:flex;gap:var(--e3);flex-wrap:wrap;margin-top:var(--e2)}
-.msg{min-height:1.2em;font-size:14px;color:var(--laranja);margin:var(--e3) 0 0}
-.conta{margin-top:var(--e4);padding:var(--e3) var(--e4);background:var(--azul)}
-.conta b{display:block;font-size:20px;color:var(--laranja);font-variant-numeric:tabular-nums}
-.conta span{font-size:13px;color:var(--cinza-claro)}
+.msg{min-height:1.2em;font-size:14px;color:var(--ouro);margin:var(--e3) 0 0}
+.conta{margin-top:var(--e4);padding:var(--e3) var(--e4);background:var(--painel);border-radius:var(--r-controle)}
+.conta b{display:block;font-size:20px;color:var(--ouro);font-variant-numeric:tabular-nums}
+.conta span{font-size:13px;color:var(--apagado)}
 
 .volante{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:520px}
-.volante button{aspect-ratio:1;border:0;border-radius:var(--r-controle);background:var(--azul-painel);color:var(--cinza-claro);font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:0;font-variant-numeric:tabular-nums}
-.volante button.on{background:var(--laranja);color:var(--azul)}
+.volante button{aspect-ratio:1;border:0;border-radius:var(--r-controle);background:var(--painel);color:var(--apagado);font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:0;font-variant-numeric:tabular-nums}
+.volante button.on{background:var(--laranja);color:var(--tinta)}
 .volante button.fixo{box-shadow:inset 0 0 0 2px var(--branco)}
 .escolhidos{margin:var(--e4) 0 var(--e1);display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
 .analise{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--e5);margin-top:var(--e4)}
 .analise .it{padding:var(--e3) 0;border-top:1px solid var(--linha)}
-.analise .it span{display:block;font-size:var(--fs-rotulo);font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--cinza-claro);line-height:1.4}
+.analise .it span{display:block;font-size:var(--fs-rotulo);font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--celeste);line-height:1.4}
 .analise .it b{display:block;margin-top:var(--e1);font-size:18px}
 .analise .full{grid-column:1 / -1}
 .tagp{display:inline-block;padding:2px 10px;border-radius:var(--r-pilula);font-size:12px;font-weight:700;margin:var(--e1) var(--e1) var(--e1) 0}
 .analise .it span.tagp{display:inline-block;text-transform:none;letter-spacing:0;line-height:1.4}
-.tagp.alerta{background:rgba(255,105,52,.18);color:var(--laranja)} /* derivação do Laranja, não consta no manual */
-.tagp.okk{background:rgba(199,195,189,.15);color:var(--cinza-claro)} /* derivação do Cinza Claro, não consta no manual */
-.hist{margin-top:var(--e2);font-size:13px;color:var(--cinza-claro);line-height:1.7}
+.tagp.alerta{background:rgba(243,146,0,.22);color:var(--ouro)}
+.tagp.okk{background:rgba(255,255,255,.12);color:var(--apagado)}
+.hist{margin-top:var(--e2);font-size:13px;color:var(--apagado);line-height:1.7}
 .hist b{color:var(--branco)}
 
 /* Resultados: destaques em tipografia, tabela no plano, gráficos de frequência */
 .res + .res{margin-top:var(--e7)}
 .res h3{margin:0 0 var(--e3)}
 .destaques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e5);margin:var(--e5) 0 var(--e6)}
-.destaques b{display:block;color:var(--laranja);font-size:clamp(24px,2.4vw,34px);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.destaques .rotulo{display:block;margin-top:var(--e2);text-transform:none;letter-spacing:.02em;font-size:13px;font-weight:500;color:var(--cinza-claro)}
+.destaques b{display:block;font-family:var(--fonte-titulo);text-shadow:var(--sombra-texto);color:var(--ouro);font-size:clamp(24px,2.4vw,34px);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.destaques .rotulo{display:block;margin-top:var(--e2);text-transform:none;letter-spacing:.02em;font-size:13px;font-weight:500;color:var(--apagado)}
 .rtab th,.rtab td{text-align:left}
 .rtab td:nth-child(n+4),.rtab th:nth-child(n+4){text-align:right}
 .rtab .bl{display:flex;gap:4px;flex-wrap:nowrap}
 .freqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e5);margin-top:var(--e4)}
 .freq{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;align-items:end;height:130px}
 .freq .c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
-.freq .b{width:100%;background:var(--cinza-escuro);border-radius:3px 3px 0 0;min-height:2px}
+.freq .b{width:100%;background:linear-gradient(180deg,#fff,#cfe6f7);border-radius:3px 3px 0 0;min-height:2px}
 .freq .c.mx .b{background:var(--laranja)}
-.freq .n{font-size:10px;color:var(--cinza-claro);margin-top:3px;font-variant-numeric:tabular-nums}
-.freq .v{font-size:10px;color:var(--cinza-claro);margin-bottom:2px}
+.freq .n{font-size:10px;color:var(--apagado);margin-top:3px;font-variant-numeric:tabular-nums}
+.freq .v{font-size:10px;color:var(--apagado);margin-bottom:2px}
 
 @media (max-width:1099px){ .destaques{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:759px){ .analise{grid-template-columns:minmax(0,1fr)} }
@@ -272,10 +277,10 @@ p.sm{color:var(--cinza-claro);font-size:14px;margin:0 0 var(--e4);max-width:64ch
   transition:transform var(--t-press) var(--ease-out),color 150ms ease,background-color 150ms ease,border-color 150ms ease,filter 150ms ease}
 .btn:active,.btn-fantasma:active,.chip:active,.tabs a:active,.volante button:active{transform:scale(.97)}
 
-/* 2. Indicador das abas: cópia laranja da lista, recortada sobre a aba atual (irmã dos links dentro do .tabs-trilho: ocupa a mesma caixa, então alinha em qualquer scrollLeft) */
+/* 2. Indicador das abas: cópia dourada da lista, recortada sobre a aba atual (irmã dos links dentro do .tabs-trilho: ocupa a mesma caixa, então alinha em qualquer scrollLeft) */
 .tabs-ativa{position:absolute;inset:0;display:flex;gap:inherit;pointer-events:none;user-select:none;
   clip-path:inset(0 100% 0 0)}
-.tabs-ativa span{color:var(--laranja)}
+.tabs-ativa span{color:var(--ouro)}
 .tabs.pronto .tabs-ativa{transition:clip-path var(--t-ui) var(--ease-in-out)}
 
 /* 1. Entrada da capa: só na primeira carga da sessão (classe posta pelo movimento.js). Nada desliga pointer-events. */
@@ -288,7 +293,7 @@ p.sm{color:var(--cinza-claro);font-size:14px;margin:0 0 var(--e4);max-width:64ch
 .entrando .capa-tabela{animation:surge 500ms var(--ease-out) 200ms both}
 
 /* 5. Jogo de 7: a sequência é feita em WAAPI (movimento.js). Até tocar pela primeira vez, a seção espera invisível. */
-.sete .ball.off{color:var(--cinza-claro);border-color:var(--cinza-claro);opacity:.45}  /* estado final da sequência: bola de fora a .45 */
+.sete .ball.off{opacity:.45}  /* estado final da sequência: bola de fora a .45 */
 .sete.aguarda #seteBolas,.sete.aguarda #seteJogos .jogo,.sete.aguarda #seteEq{opacity:0}
 
 /* Movimento reduzido: sem transform, fades de até 200ms, indicador sem deslizar */
@@ -297,3 +302,6 @@ p.sm{color:var(--cinza-claro);font-size:14px;margin:0 0 var(--e4);max-width:64ch
   .btn:active,.btn-fantasma:active,.chip:active,.tabs a:active,.volante button:active{transform:none}
   .tabs.pronto .tabs-ativa{transition:none}
 }
+
+/* Resultados: dezena sorteada é bola branca, como no sorteio da apresentação (a laranja fica para os jogos do Jogo de 7) */
+.rtab .ball.sm.on{color:var(--azul-bola);background:radial-gradient(circle at 34% 28%,#fff 0%,#fbfdff 20%,#e3ebf4 52%,#a9bccf 82%,#7f96ae 100%)}

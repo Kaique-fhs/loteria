@@ -51,7 +51,6 @@ escolher.js         abas Escolher números e Resultados
 movimento.js        animações (entrada, abas, Jogo de 7)
 estilo.css          visual
 dados/viradas.js    resultados oficiais das Megas da Virada
-fonts/, img/        fonte Supreme e ícone
 tests/              testes em node:test
 docs/superpowers/   spec e plano do redesenho visual
 ```
