@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
 const js = fs.readFileSync(path.join(raiz, 'escolher.js'), 'utf8');
-const ESPERADAS = ['simulador','jogo-de-7','por-que','escolher','resultados','precos'];
+const ESPERADAS = ['inicio','simulador','jogo-de-7','por-que','escolher','resultados','precos'];
 
 test('todo id citado no JS existe exatamente 1 vez no HTML', () => {
   const ids = new Set();

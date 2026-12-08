@@ -12,19 +12,37 @@
     <span class="rotulo">Mega da Virada 2027<span class="r-premio"> · Prêmio estimado R$ 1 bilhão</span></span>
     <nav class="tabs" aria-label="Seções">
       <div class="tabs-trilho">
+      <a href="#inicio" data-go="inicio">Início</a>
       <a href="#simulador" data-go="simulador">Simulador</a>
       <a href="#jogo-de-7" data-go="jogo-de-7">Jogo de 7</a>
       <a href="#por-que" data-go="por-que">Por que é igual</a>
       <a href="#escolher" data-go="escolher">Escolher números</a>
       <a href="#resultados" data-go="resultados">Resultados</a>
       <a href="#precos" data-go="precos">Preços</a>
-      <div class="tabs-ativa" aria-hidden="true"><span>Simulador</span><span>Jogo de 7</span><span>Por que é igual</span><span>Escolher números</span><span>Resultados</span><span>Preços</span></div>
+      <div class="tabs-ativa" aria-hidden="true"><span>Início</span><span>Simulador</span><span>Jogo de 7</span><span>Por que é igual</span><span>Escolher números</span><span>Resultados</span><span>Preços</span></div>
       </div>
     </nav>
   </header>
 
 <main class="wrap">
   <h1 id="pergunta">Muitos jogos simples <span>ou</span> poucos jogos com mais números?</h1>
+
+  <div class="tab" data-tab="inicio">
+  <section class="inicio" aria-labelledby="marca">
+    <div class="inicio-ceu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h2 class="marca" id="marca"><span class="marca-mega">MEGA</span> <span class="marca-virada"><i aria-hidden="true">✦</i> DA VIRADA <i aria-hidden="true">✦</i></span></h2>
+    <div class="inicio-bolas" aria-hidden="true"><span class="ball">?</span><span class="ball">?</span><span class="ball">?</span><span class="ball">?</span><span class="ball">?</span><span class="ball">?</span></div>
+    <p class="inicio-sub">Prêmio estimado de <b>R$ 1 bilhão</b>. Toda combinação tem a mesma chance: <b>1 em 50.063.860</b>.<br>Antes de apostar, veja o que o seu dinheiro compra de verdade.</p>
+    <nav class="inicio-menu" aria-label="Telas do site">
+      <a class="card destaque" href="#simulador"><span class="card-n">01</span><span class="card-t">Simulador</span><span class="card-d">Muitos jogos simples ou poucos jogos com mais números?</span><span class="card-seta" aria-hidden="true">→</span></a>
+      <a class="card" href="#jogo-de-7"><span class="card-n">02</span><span class="card-t">Jogo de 7</span><span class="card-d">Como um volante de 7 números vira 7 jogos de 6.</span><span class="card-seta" aria-hidden="true">→</span></a>
+      <a class="card" href="#por-que"><span class="card-n">03</span><span class="card-t">Por que é igual</span><span class="card-d">Por que a chance na sena empata nos dois jeitos.</span><span class="card-seta" aria-hidden="true">→</span></a>
+      <a class="card" href="#escolher"><span class="card-n">04</span><span class="card-t">Escolher números</span><span class="card-d">Monte uma cartela fugindo dos padrões mais jogados.</span><span class="card-seta" aria-hidden="true">→</span></a>
+      <a class="card" href="#resultados"><span class="card-n">05</span><span class="card-t">Resultados</span><span class="card-d">Todas as Megas da Virada, dezenas e ganhadores.</span><span class="card-seta" aria-hidden="true">→</span></a>
+      <a class="card" href="#precos"><span class="card-n">06</span><span class="card-t">Preços</span><span class="card-d">Quanto custa cada volante, de 6 a 20 números.</span><span class="card-seta" aria-hidden="true">→</span></a>
+    </nav>
+  </section>
+  </div>
 
   <div class="tab" data-tab="simulador">
   <div class="grade capa">
@@ -352,11 +370,11 @@ function render(){
   ).join('');
 })();
 
-// abas: mostra a aba do endereço (#nome); o título só aparece na capa do simulador
-const TABS = ['simulador','jogo-de-7','por-que','escolher','resultados','precos'];
+// abas: mostra a aba do endereço (#nome); sem endereço abre a tela inicial; o título só aparece no simulador
+const TABS = ['inicio','simulador','jogo-de-7','por-que','escolher','resultados','precos'];
 function showTab(){
   const h = location.hash.slice(1);
-  const atual = TABS.includes(h) ? h : 'simulador';  // #comparacao antigo cai no simulador
+  const atual = TABS.includes(h) ? h : (h==='comparacao' ? 'simulador' : 'inicio');  // #comparacao antigo cai no simulador; sem endereço, a tela inicial
   document.querySelectorAll('.tab').forEach(t=>{ t.hidden = t.dataset.tab !== atual; });
   document.querySelectorAll('.tabs a').forEach(a=>{ if(a.dataset.go===atual) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   $('pergunta').classList.toggle('so-leitor', atual!=='simulador');
