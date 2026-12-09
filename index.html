@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Um bilhete grande ou vários pequenos?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=20261208">
 </head>
 <body>
   <header class="barra">
@@ -19,7 +19,8 @@
       <a href="#escolher" data-go="escolher">Escolher números</a>
       <a href="#resultados" data-go="resultados">Resultados</a>
       <a href="#precos" data-go="precos">Preços</a>
-      <div class="tabs-ativa" aria-hidden="true"><span>Início</span><span>Simulador</span><span>Jogo de 7</span><span>Por que é igual</span><span>Escolher números</span><span>Resultados</span><span>Preços</span></div>
+      <a href="#sorteios-dezenas" data-go="sorteios">Sorteios</a>
+      <div class="tabs-ativa" aria-hidden="true"><span>Início</span><span>Simulador</span><span>Jogo de 7</span><span>Por que é igual</span><span>Escolher números</span><span>Resultados</span><span>Preços</span><span>Sorteios</span></div>
       </div>
     </nav>
   </header>
@@ -29,17 +30,26 @@
 
   <div class="tab" data-tab="inicio">
   <section class="inicio" aria-labelledby="marca">
-    <div class="inicio-ceu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <h2 class="marca" id="marca"><span class="marca-mega">MEGA</span> <span class="marca-virada"><i aria-hidden="true">✦</i> DA VIRADA <i aria-hidden="true">✦</i></span></h2>
-    <div class="inicio-bolas" aria-hidden="true"><span class="ball">?</span><span class="ball">?</span><span class="ball">?</span><span class="ball">?</span><span class="ball">?</span><span class="ball">?</span></div>
-    <p class="inicio-sub">Prêmio estimado de <b>R$ 1 bilhão</b>. Toda combinação tem a mesma chance: <b>1 em 50.063.860</b>.<br>Antes de apostar, veja o que o seu dinheiro compra de verdade.</p>
-    <nav class="inicio-menu" aria-label="Telas do site">
-      <a class="card destaque" href="#simulador"><span class="card-n">01</span><span class="card-t">Simulador</span><span class="card-d">Muitos jogos simples ou poucos jogos com mais números?</span><span class="card-seta" aria-hidden="true">→</span></a>
-      <a class="card" href="#jogo-de-7"><span class="card-n">02</span><span class="card-t">Jogo de 7</span><span class="card-d">Como um volante de 7 números vira 7 jogos de 6.</span><span class="card-seta" aria-hidden="true">→</span></a>
-      <a class="card" href="#por-que"><span class="card-n">03</span><span class="card-t">Por que é igual</span><span class="card-d">Por que a chance na sena empata nos dois jeitos.</span><span class="card-seta" aria-hidden="true">→</span></a>
-      <a class="card" href="#escolher"><span class="card-n">04</span><span class="card-t">Escolher números</span><span class="card-d">Monte uma cartela fugindo dos padrões mais jogados.</span><span class="card-seta" aria-hidden="true">→</span></a>
-      <a class="card" href="#resultados"><span class="card-n">05</span><span class="card-t">Resultados</span><span class="card-d">Todas as Megas da Virada, dezenas e ganhadores.</span><span class="card-seta" aria-hidden="true">→</span></a>
-      <a class="card" href="#precos"><span class="card-n">06</span><span class="card-t">Preços</span><span class="card-d">Quanto custa cada volante, de 6 a 20 números.</span><span class="card-seta" aria-hidden="true">→</span></a>
+    <p class="inicio-premio">Prêmio estimado de R$ 1 bilhão, sorteio em 31 de dezembro</p>
+    <h2 class="marca" id="marca"><span class="marca-mega">MEGA</span><span class="marca-virada"><i aria-hidden="true">✦</i> DA VIRADA <i aria-hidden="true">✦</i></span></h2>
+    <button type="button" class="globo" id="globo" aria-describedby="globoTexto">
+      <span class="so-leitor">Sortear uma combinação</span>
+      <span class="ball globo-bola" aria-hidden="true">?</span><span class="ball globo-bola" aria-hidden="true">?</span><span class="ball globo-bola" aria-hidden="true">?</span><span class="ball globo-bola" aria-hidden="true">?</span><span class="ball globo-bola" aria-hidden="true">?</span><span class="ball globo-bola" aria-hidden="true">?</span>
+    </button>
+    <p class="globo-texto" id="globoTexto" aria-live="polite">Eu sei a combinação que vai sair. Toque nas bolas.</p>
+  </section>
+
+  <section class="rota" aria-labelledby="rotaTit">
+    <h2 class="rota-tit" id="rotaTit">Por onde começar</h2>
+    <nav class="rota-bolas" aria-labelledby="rotaTit">
+      <a class="rb principal" href="#simulador"><span class="ball rb-bola" aria-hidden="true">R$</span><span class="rb-nome">Simulador</span><span class="rb-desc">Um bilhete grande ou vários pequenos?</span></a>
+      <a class="rb" href="#jogo-de-7"><span class="ball rb-bola" aria-hidden="true">7</span><span class="rb-nome">Jogo de 7</span><span class="rb-desc">Um volante de 7 são 7 jogos de 6.</span></a>
+      <a class="rb" href="#por-que"><span class="ball rb-bola" aria-hidden="true">=</span><span class="rb-nome">Por que é igual</span><span class="rb-desc">A chance na sena empata nos dois jeitos.</span></a>
+      <a class="rb" href="#sorteios-dezenas"><span class="ball rb-bola" aria-hidden="true">60</span><span class="rb-nome">As 60 dezenas</span><span class="rb-desc">Quantos sorteios até todas saírem?</span></a>
+      <a class="rb" href="#sorteios-jogos"><span class="ball rb-bola" aria-hidden="true">37%</span><span class="rb-nome">Jogos que nunca saíram</span><span class="rb-desc">Sorteie milhões e conte o que sobrou.</span></a>
+      <a class="rb" href="#escolher"><span class="ball rb-bola" aria-hidden="true">32+</span><span class="rb-nome">Escolher números</span><span class="rb-desc">Fuja das datas na hora de marcar.</span></a>
+      <a class="rb" href="#resultados"><span class="ball rb-bola" aria-hidden="true">18</span><span class="rb-nome">Resultados</span><span class="rb-desc">Todas as Viradas desde 2008.</span></a>
+      <a class="rb" href="#precos"><span class="ball rb-bola" aria-hidden="true">6,00</span><span class="rb-nome">Preços</span><span class="rb-desc">Quanto custa cada volante.</span></a>
     </nav>
   </section>
   </div>
@@ -252,6 +262,70 @@
   </section>
   </div>
 
+  <div class="tab" data-tab="sorteios-dezenas">
+  <div class="cab-aba">
+    <span class="rotulo">07 — Sorteios</span>
+    <h2 class="titulo">Quantos sorteios até as 60 dezenas saírem?</h2>
+    <p class="lead">Cada sorteio tira 6 das 60 dezenas. Escolha quantos sorteios simular e veja quais dezenas ficam de fora. Em 18 Viradas é normal sobrarem muitas, e nenhuma delas está atrasada.</p>
+    <nav class="subnav" aria-label="Simuladores de sorteio">
+      <a href="#sorteios-dezenas" aria-current="page">As 60 dezenas</a>
+      <a href="#sorteios-jogos">Jogos que nunca saíram</a>
+    </nav>
+  </div>
+  <div class="sim-controles">
+    <label class="sim-campo" for="dzN">Sorteios <output id="dzNv" for="dzN">18</output></label>
+    <input class="sim-faixa" id="dzN" type="range" min="1" max="150" value="18">
+    <div class="sim-chips" role="group" aria-label="Quantidades sugeridas">
+      <button type="button" class="chip" data-dz="18">18, as Viradas reais</button><button type="button" class="chip" data-dz="43">43</button><button type="button" class="chip" data-dz="68">68</button><button type="button" class="chip" data-dz="120">120</button>
+    </div>
+    <button type="button" class="btn" id="dzRodar">Sortear</button>
+  </div>
+  <div class="grade sim-grade">
+    <div class="sim-globo">
+      <p class="rotulo" id="dzContador">Sorteio 0 de 18</p>
+      <div class="sim-atual" id="dzAtual" aria-hidden="true"></div>
+      <div class="sim-60" id="dzPainel" aria-hidden="true"></div>
+      <p class="sim-legenda">O tamanho da bola acompanha quantas vezes a dezena saiu. Em laranja, a que mais saiu; apagadas, as que não saíram.</p>
+    </div>
+    <div class="sim-res" id="dzResultado" aria-live="polite" hidden>
+      <div class="display sim-num" id="dzNunca">0</div>
+      <p class="rotulo sim-num-rot" id="dzNuncaRot"></p>
+      <div class="sim-fora" id="dzNuncaBolas"></div>
+      <ul class="sim-lista" id="dzConta"></ul>
+      <div class="sim-curva-box"><p class="rotulo">Chance de as 60 já terem saído</p><div id="dzCurva"></div></div>
+    </div>
+  </div>
+  </div>
+
+  <div class="tab" data-tab="sorteios-jogos">
+  <div class="cab-aba">
+    <span class="rotulo">07 — Sorteios</span>
+    <h2 class="titulo">Quantos jogos nunca saíram?</h2>
+    <p class="lead">Existem 50.063.860 jogos de 6 números. Escolha quantos sorteios simular, de verdade, aqui no seu navegador. Mesmo com um sorteio para cada jogo, mais de um terço deles nunca aparece.</p>
+    <nav class="subnav" aria-label="Simuladores de sorteio">
+      <a href="#sorteios-dezenas">As 60 dezenas</a>
+      <a href="#sorteios-jogos" aria-current="page">Jogos que nunca saíram</a>
+    </nav>
+  </div>
+  <div class="sim-controles">
+    <label class="sim-campo" for="jgN">Sorteios</label>
+    <input class="sim-numero" id="jgN" type="text" inputmode="numeric" autocomplete="off" value="50.063.860">
+    <div class="sim-chips" role="group" aria-label="Quantidades sugeridas">
+      <button type="button" class="chip" data-jg="18">18 Viradas</button><button type="button" class="chip" data-jg="1000000">1 milhão</button><button type="button" class="chip" data-jg="50063860">50 milhões, um por jogo</button><button type="button" class="chip" data-jg="200000000">200 milhões</button>
+    </div>
+    <button type="button" class="btn" id="jgRodar">Sortear</button>
+    <button type="button" class="btn-fantasma" id="jgParar" hidden>Parar</button>
+  </div>
+  <div class="sim-progresso" aria-hidden="true"><i id="jgBarra"></i></div>
+  <p class="sim-status" id="jgStatus" aria-live="polite">Até 300 milhões de sorteios. Cada um escolhe um dos 50.063.860 jogos ao acaso, todos com a mesma chance, como no globo.</p>
+  <div class="sim-res-jogos" id="jgResultado" hidden>
+    <div class="display sim-num" id="jgNunca">0</div>
+    <p class="rotulo sim-num-rot" id="jgNuncaRot"></p>
+    <div class="sim-grupos" id="jgGrupos"></div>
+    <ul class="sim-lista" id="jgDetalhes"></ul>
+  </div>
+  </div>
+
 </main>
 
 <footer class="rodape">
@@ -371,12 +445,12 @@ function render(){
 })();
 
 // abas: mostra a aba do endereço (#nome); sem endereço abre a tela inicial; o título só aparece no simulador
-const TABS = ['inicio','simulador','jogo-de-7','por-que','escolher','resultados','precos'];
+const TABS = ['inicio','simulador','jogo-de-7','por-que','escolher','resultados','precos','sorteios-dezenas','sorteios-jogos'];
 function showTab(){
   const h = location.hash.slice(1);
   const atual = TABS.includes(h) ? h : (h==='comparacao' ? 'simulador' : 'inicio');  // #comparacao antigo cai no simulador; sem endereço, a tela inicial
   document.querySelectorAll('.tab').forEach(t=>{ t.hidden = t.dataset.tab !== atual; });
-  document.querySelectorAll('.tabs a').forEach(a=>{ if(a.dataset.go===atual) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('.tabs a').forEach(a=>{ if(a.dataset.go===atual || atual.startsWith(a.dataset.go+'-')) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   $('pergunta').classList.toggle('so-leitor', atual!=='simulador');
   const ativo = document.querySelector('.tabs a[aria-current]'); if(ativo) ativo.scrollIntoView({block:'nearest',inline:'center'});
 }
@@ -388,9 +462,10 @@ preco.addEventListener('input',render);
 document.querySelectorAll('#chipsValor button').forEach(b=>b.onclick=()=>{ inp.value=fmt(+b.dataset.v); render(); });
 render();
 </script>
-<script src="dados/viradas.js"></script>
-<script src="escolher.js"></script>
-<script src="movimento.js" defer></script>
+<script src="dados/viradas.js?v=20261208"></script>
+<script src="escolher.js?v=20261208"></script>
+<script src="sorteios.js?v=20261208" defer></script>
+<script src="movimento.js?v=20261208" defer></script>
 <script data-goatcounter="https://loteria-kaique.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

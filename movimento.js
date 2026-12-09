@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var TABS_CONHECIDAS = ['inicio', 'simulador', 'jogo-de-7', 'por-que', 'escolher', 'resultados', 'precos'];
+  var TABS_CONHECIDAS = ['inicio', 'simulador', 'jogo-de-7', 'por-que', 'escolher', 'resultados', 'precos', 'sorteios-dezenas', 'sorteios-jogos'];
   var ATRASOS_JOGO7 = [0, 110, 210, 300, 380, 450, 510];
   var EASE_OUT = 'cubic-bezier(0.23,1,0.32,1)';
   var BOLAS_MS = 400;      // as 7 bolas entram juntas; os jogos começam depois delas
